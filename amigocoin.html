@@ -1,0 +1,1971 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
+<meta name="theme-color" content="#05020a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>amigoCoin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05020a;
+  --surface:#0d0718;
+  --surface2:#140b24;
+  --stroke:#4e1888;
+  --stroke-glow:#9d2bff;
+  --purple:#7c1aff;
+  --purple-bright:#a838ff;
+  --purple-neon:#c45bff;
+  --text:#ffffff;
+  --muted:#b7a8d0;
+  --green:#22c55e;
+  --red:#ef4444;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;
+  background:#020105;
+  color:var(--text);
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  overflow-x:hidden;
+}
+button,input{font:inherit}
+button{cursor:pointer;color:inherit;border:none;background:none}
+
+.app-bg{
+  position:fixed;
+  inset:0;
+  max-width:480px;
+  margin:auto;
+  background:
+    radial-gradient(circle at 15% 8%,rgba(145,38,255,0.28),transparent 48%),
+    radial-gradient(circle at 88% 28%,rgba(168,56,255,0.22),transparent 52%),
+    radial-gradient(circle at 50% 78%,rgba(110,20,210,0.20),transparent 55%),
+    #05020a;
+  overflow:hidden;
+  z-index:0;
+  pointer-events:none;
+}
+.brush-top-left{
+  position:absolute;top:-35px;left:-50px;width:320px;height:320px;
+  background:
+    repeating-linear-gradient(-38deg,transparent 0 8px,rgba(168,56,255,0.24) 8px 14px,transparent 14px 20px,rgba(196,91,255,0.38) 20px 23px),
+    radial-gradient(circle at 20% 20%,rgba(140,35,255,0.45),transparent 65%);
+  mask-image:radial-gradient(ellipse at 15% 15%,black 35%,transparent 72%);
+  -webkit-mask-image:radial-gradient(ellipse at 15% 15%,black 35%,transparent 72%);
+}
+.brush-mid-right{
+  position:absolute;top:36%;right:-60px;width:270px;height:360px;
+  background:
+    repeating-linear-gradient(-42deg,transparent 0 10px,rgba(168,56,255,0.2) 10px 15px,transparent 15px 24px,rgba(196,91,255,0.34) 24px 27px),
+    radial-gradient(circle at 80% 50%,rgba(130,25,240,0.42),transparent 68%);
+  mask-image:radial-gradient(ellipse at 85% 50%,black 30%,transparent 70%);
+  -webkit-mask-image:radial-gradient(ellipse at 85% 50%,black 30%,transparent 70%);
+}
+.brush-bottom-right{
+  position:absolute;bottom:40px;right:-45px;width:280px;height:280px;
+  background:
+    repeating-linear-gradient(-38deg,transparent 0 7px,rgba(168,56,255,0.26) 7px 12px,transparent 12px 19px,rgba(196,91,255,0.44) 19px 22px),
+    radial-gradient(circle at 80% 80%,rgba(140,35,255,0.45),transparent 65%);
+  mask-image:radial-gradient(ellipse at 85% 85%,black 35%,transparent 72%);
+  -webkit-mask-image:radial-gradient(ellipse at 85% 85%,black 35%,transparent 72%);
+}
+.brush-bottom-left{
+  position:absolute;bottom:50px;left:-60px;width:250px;height:250px;
+  background:
+    repeating-linear-gradient(-40deg,transparent 0 9px,rgba(168,56,255,0.2) 9px 14px,transparent 14px 22px),
+    radial-gradient(circle at 20% 80%,rgba(120,20,225,0.36),transparent 68%);
+  mask-image:radial-gradient(ellipse at 15% 85%,black 30%,transparent 70%);
+  -webkit-mask-image:radial-gradient(ellipse at 15% 85%,black 30%,transparent 70%);
+}
+.watermark-crown{
+  position:absolute;top:76px;right:-24px;width:210px;height:210px;
+  opacity:0.08;transform:rotate(14deg);color:#c45bff;
+}
+
+.shell, .auth, .lock-overlay{
+  position:relative;
+  z-index:1;
+  max-width:480px;
+  min-height:100dvh;
+  margin:auto;
+}
+.shell{padding-bottom:98px}
+
+.brand-logo{
+  display:inline-flex;align-items:center;gap:8px;
+  font-weight:900;font-style:italic;letter-spacing:-0.8px;user-select:none;
+}
+.brand-logo .w-amigo{color:#ffffff}
+.brand-logo .w-coin{color:#b638ff;text-shadow:0 0 18px rgba(182,56,255,0.65)}
+.crown-svg{filter:drop-shadow(0 0 10px rgba(182,56,255,0.85))}
+
+.sync-pill{
+  font-size:10px;font-weight:700;padding:3px 8px;border-radius:99px;
+  background:rgba(34,197,94,0.14);border:1px solid rgba(34,197,94,0.45);color:#86efac;
+}
+.sync-pill.local{
+  background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);color:#fcd34d;
+}
+
+.ver-badge{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:2px 7px;border-radius:99px;
+  font-size:10px;font-weight:800;line-height:1.1;vertical-align:middle;
+  background:rgba(168,56,255,0.22);border:1px solid #c45bff;color:#f3e8ff;
+  box-shadow:0 0 10px rgba(168,56,255,0.4);
+}
+.ver-badge.gold{
+  background:rgba(245,158,11,0.2);border-color:#fbbf24;color:#fde68a;
+  box-shadow:0 0 10px rgba(245,158,11,0.35);
+}
+
+.lock-overlay{
+  display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;
+}
+.lock-card{
+  width:100%;background:rgba(16,8,30,0.95);border:1.5px solid #b638ff;
+  border-radius:22px;padding:24px 18px;box-shadow:0 0 28px rgba(168,56,255,0.45);
+}
+
+.auth{
+  padding:24px 24px 24px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+}
+.auth-hero{text-align:center;margin-bottom:18px}
+.auth-crown{
+  width:112px;height:84px;margin:0 auto -8px;display:block;
+  filter:drop-shadow(0 0 18px rgba(168,56,255,0.85));
+}
+.auth-wordmark{
+  font-size:46px;font-weight:900;font-style:italic;letter-spacing:-1.8px;line-height:1;
+  text-shadow:0 4px 24px rgba(0,0,0,0.9),0 0 22px rgba(140,35,255,0.5);
+}
+.auth-wordmark .w-amigo{color:#ffffff}
+.auth-wordmark .w-coin{color:#b638ff}
+.auth-tagline{
+  font-family:'Caveat',cursive;font-size:22px;color:#e9d8fd;
+  margin:4px 0 0;transform:rotate(-3deg);display:inline-block;position:relative;
+}
+.auth-tagline::after{
+  content:'';display:block;height:2.5px;width:78%;margin:2px auto 0;
+  background:linear-gradient(90deg,transparent,#a838ff,transparent);border-radius:4px;
+}
+
+.mode-switch{
+  width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  background:rgba(16,10,28,0.92);border:1.5px solid #451c78;
+  border-radius:16px;padding:4px;margin-bottom:14px;
+}
+.mode-btn{
+  height:42px;border-radius:12px;font-size:14px;font-weight:700;
+  color:#b7a8d0;transition:all .18s;
+}
+.mode-btn.active{
+  background:linear-gradient(90deg,#7c1aff,#a838ff);
+  color:#fff;box-shadow:0 0 16px rgba(168,56,255,0.55);
+}
+
+.auth-form{width:100%;display:flex;flex-direction:column;gap:12px}
+.input-wrap{
+  position:relative;display:flex;align-items:center;
+  background:rgba(16,10,28,0.92);border:1.5px solid #3d1869;
+  border-radius:16px;padding:0 16px;height:54px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.input-wrap:focus-within{border-color:#b638ff;box-shadow:0 0 0 3px rgba(168,56,255,0.24)}
+.input-wrap svg{width:20px;height:20px;color:#ffffff;flex:none;margin-right:12px}
+.input-wrap input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:15px;min-width:0}
+.input-wrap input::placeholder{color:#8677a1}
+.eye-btn{color:#9b8bb8;display:grid;place-items:center;padding:4px}
+
+.auth-error{
+  min-height:18px;font-size:12.5px;font-weight:600;color:#fca5a5;
+  padding:0 4px;text-align:left;
+}
+
+.btn-neon{
+  width:100%;height:54px;border-radius:16px;
+  background:linear-gradient(90deg,#7214f2 0%,#a838ff 50%,#7214f2 100%);
+  color:#fff;font-size:16px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 0 24px rgba(168,56,255,0.65),inset 0 1px 1px rgba(255,255,255,0.25);
+  transition:transform .12s;
+}
+.btn-neon:active{transform:scale(0.985)}
+.divider-ou{display:flex;align-items:center;gap:14px;color:#9b8bb8;font-size:13px;margin:2px 0}
+.divider-ou::before,.divider-ou::after{content:'';flex:1;height:1px;background:#35165c}
+.btn-google{
+  width:100%;height:52px;border-radius:16px;background:rgba(12,7,20,0.92);
+  border:1.5px solid #3d1869;color:#fff;font-size:15px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+}
+.btn-google:active{background:#190e2b}
+.auth-forgot{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  color:#c45bff;font-size:14px;font-weight:600;margin-top:4px;
+}
+.auth-sign{
+  margin-top:18px;font-family:'Caveat',cursive;font-size:24px;color:#b638ff;
+  display:flex;align-items:center;gap:6px;transform:rotate(-5deg);opacity:0.92;
+}
+
+.top-header{
+  position:sticky;top:0;z-index:10;
+  background:linear-gradient(180deg,rgba(18,5,36,0.96) 0%,rgba(6,2,13,0.92) 100%);
+  backdrop-filter:blur(14px);
+  padding-bottom:8px;
+}
+.top-bar{
+  height:62px;padding:0 14px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.top-left{display:flex;align-items:center;gap:8px;min-width:0}
+.back-btn{
+  width:34px;height:34px;border-radius:10px;
+  background:rgba(28,10,52,0.85);
+  border:1.5px solid rgba(182,56,255,0.6);
+  display:grid;place-items:center;color:#e9d5ff;flex:none;
+}
+.top-bar .brand-logo{font-size:26px;font-weight:900;font-style:italic}
+.top-actions{display:flex;align-items:center;gap:10px;flex:none}
+.icon-box-neon{
+  width:42px;height:42px;border-radius:12px;
+  background:linear-gradient(145deg,rgba(48,14,90,0.9),rgba(16,5,32,0.95));
+  border:1.5px solid #b638ff;
+  box-shadow:0 0 14px rgba(168,56,255,0.5),inset 0 0 8px rgba(182,56,255,0.25);
+  display:grid;place-items:center;color:#e9d5ff;
+}
+.icon-box-neon:active{transform:scale(0.95)}
+
+.top-tabs{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:4px 12px 6px;
+}
+.top-tab{
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  height:40px;padding:0 6px;border-radius:12px;
+  background:rgba(16,6,30,0.88);
+  border:1.5px solid rgba(145,45,245,0.55);
+  box-shadow:0 0 10px rgba(124,26,255,0.22);
+  color:#e9d5ff;font-size:11.5px;font-weight:700;
+  white-space:nowrap;overflow:hidden;
+  transition:all .18s;
+}
+.top-tab svg{width:15px;height:15px;flex:none;color:#c45bff}
+.top-tab.sel{
+  background:linear-gradient(90deg,#7415f5 0%,#a838ff 100%);
+  border-color:#e0aaff;
+  color:#ffffff;font-weight:800;
+  box-shadow:0 0 18px rgba(168,56,255,0.85),inset 0 1px 1px rgba(255,255,255,0.35);
+}
+.top-tab.sel svg{color:#ffffff}
+
+.stories-strip{
+  display:flex;align-items:flex-start;gap:14px;
+  overflow-x:auto;padding:10px 14px 12px;
+  scrollbar-width:none;
+}
+.stories-strip::-webkit-scrollbar{display:none}
+.story-item{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  width:70px;flex:none;cursor:pointer;
+}
+.story-ring{
+  position:relative;width:62px;height:62px;border-radius:50%;
+  background:radial-gradient(circle,rgba(168,56,255,0.25),#0a0414 78%);
+  border:2.5px solid #b638ff;
+  box-shadow:0 0 16px rgba(168,56,255,0.65),inset 0 0 10px rgba(168,56,255,0.3);
+  display:grid;place-items:center;
+}
+.story-ring.add-ring{
+  background:rgba(20,8,38,0.92);
+  border-color:#a838ff;
+  color:#e9d5ff;font-size:28px;font-weight:700;
+}
+.story-label{
+  width:72px;text-align:center;
+  font-size:11px;font-weight:700;color:#f3e8ff;
+  line-height:1.15;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.story-label.wrap2{
+  white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+}
+
+.chat-card-item{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 14px;
+  margin:9px 12px;
+  border-radius:18px;
+  background:linear-gradient(135deg,rgba(24,9,45,0.92) 0%,rgba(11,4,22,0.96) 65%,rgba(38,11,72,0.82) 100%);
+  border:1.5px solid #a838ff;
+  box-shadow:0 0 16px rgba(152,42,255,0.42),inset 0 0 12px rgba(168,56,255,0.16);
+  cursor:pointer;transition:transform .12s,box-shadow .18s;
+}
+.chat-card-item:active{
+  transform:scale(0.988);
+  box-shadow:0 0 22px rgba(196,91,255,0.75);
+}
+.chat-avatar-wrap{
+  position:relative;width:54px;height:54px;border-radius:50%;flex:none;
+  background:radial-gradient(circle,rgba(168,56,255,0.28),#0c0518 75%);
+  border:2px solid #b638ff;
+  box-shadow:0 0 14px rgba(168,56,255,0.55);
+  display:grid;place-items:center;color:#e9d5ff;font-weight:900;font-size:20px;
+}
+.chat-avatar-online{
+  position:absolute;bottom:0;right:0;
+  width:14px;height:14px;border-radius:50%;
+  background:#22c55e;border:2px solid #0b0416;
+  box-shadow:0 0 8px #22c55e;
+}
+.chat-card-body{flex:1;min-width:0}
+.chat-card-name{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  font-size:15.5px;font-weight:800;color:#ffffff;
+}
+.chat-card-sub{
+  display:flex;align-items:center;gap:5px;
+  font-size:12.5px;color:#c9bce0;margin-top:3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.chat-card-sub span{overflow:hidden;text-overflow:ellipsis}
+.tick-mark{color:#a855f7;font-weight:800;font-size:12px;flex:none}
+.chat-card-right{
+  display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:6px;flex:none;
+}
+.chat-card-time{font-size:12.5px;font-weight:700;color:#c45bff}
+
+.page{display:none;padding:8px 14px 24px;animation:fadeIn .18s ease}
+.page.on{display:block}
+.page.flush{padding:0 0 24px}
+@keyframes fadeIn{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.hero-empty{text-align:center;padding:28px 14px 22px}
+.hero-emblem{
+  width:128px;height:128px;margin:0 auto 16px;display:grid;place-items:center;position:relative;
+}
+.hero-emblem.ring{
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(168,56,255,0.24) 0%,rgba(14,8,26,0.95) 70%);
+  border:2px solid #b638ff;
+  box-shadow:0 0 28px rgba(168,56,255,0.5),inset 0 0 18px rgba(168,56,255,0.3);
+}
+.hero-empty h2{font-size:23px;font-weight:800;margin:0 0 8px;letter-spacing:-0.4px}
+.hero-empty p{color:var(--muted);font-size:14px;line-height:1.45;margin:0 auto 20px;max-width:290px}
+.btn-pill-glow{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;max-width:320px;height:52px;border-radius:26px;
+  background:linear-gradient(90deg,#7214f2,#a838ff);color:#fff;font-size:15px;font-weight:700;
+  box-shadow:0 0 22px rgba(168,56,255,0.6);
+}
+.btn-pill-glow:active{transform:scale(0.985)}
+
+.ac-card{
+  background:rgba(14,8,26,0.9);border:1.5px solid #481a7a;
+  border-radius:18px;overflow:hidden;margin:12px 0;
+}
+.ac-card.glow{border-color:#a838ff;box-shadow:0 0 18px rgba(168,56,255,0.28)}
+.ac-row{
+  display:flex;align-items:center;gap:14px;padding:14px 16px;
+  border-bottom:1px solid rgba(72,26,122,0.6);
+}
+.ac-row:last-child{border-bottom:none}
+.ac-row.clickable{cursor:pointer}
+.ac-row.clickable:active{background:rgba(168,56,255,0.14)}
+.ac-icon{width:32px;height:32px;display:grid;place-items:center;color:#c45bff;flex:none}
+.ac-grow{flex:1;min-width:0}
+.ac-title{font-size:15px;font-weight:700;color:#fff}
+.ac-sub{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-chev{color:#c45bff;font-size:18px;font-weight:700}
+
+.vip-tag{
+  display:inline-block;margin-left:6px;padding:2px 7px;border-radius:99px;
+  font-size:10px;font-weight:800;background:rgba(245,158,11,0.2);
+  border:1px solid rgba(245,158,11,0.6);color:#fcd34d;vertical-align:middle;
+}
+
+.code-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(168,56,255,0.18);border:1.5px solid rgba(196,91,255,0.55);
+  color:#f3e8ff;font-size:13px;font-weight:800;letter-spacing:1.4px;
+  padding:6px 12px;border-radius:12px;margin-top:8px;
+}
+
+.sec-bar{display:flex;align-items:center;justify-content:space-between;margin:16px 4px 10px}
+.sec-bar h3{font-size:15px;font-weight:800;margin:0}
+.link-more{color:#c45bff;font-size:13px;font-weight:700;display:flex;align-items:center;gap:3px;cursor:pointer}
+
+.call-actions{display:flex;flex-direction:column;gap:12px;max-width:320px;margin:0 auto}
+.btn-outline-neon{
+  height:52px;border-radius:16px;background:rgba(14,8,26,0.92);
+  border:1.5px solid #9d2bff;color:#fff;font-size:15px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  box-shadow:0 0 16px rgba(168,56,255,0.28);
+}
+.btn-outline-neon svg{color:#c45bff}
+
+.profile-top{text-align:center;padding:8px 0 14px}
+.avatar-ring{
+  position:relative;width:116px;height:116px;margin:0 auto 14px;border-radius:50%;
+  background:radial-gradient(circle,rgba(168,56,255,0.24),#0a0514 75%);
+  border:2.5px solid #c45bff;box-shadow:0 0 28px rgba(168,56,255,0.65);
+  display:grid;place-items:center;cursor:pointer;
+}
+.avatar-img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:none}
+.cam-badge{
+  position:absolute;bottom:2px;right:2px;width:32px;height:32px;border-radius:50%;
+  background:#160c28;border:1.5px solid #b638ff;display:grid;place-items:center;
+  color:#fff;box-shadow:0 0 10px rgba(168,56,255,0.65);
+}
+.profile-name-row{display:inline-flex;align-items:center;gap:8px;font-size:22px;font-weight:800;flex-wrap:wrap;justify-content:center}
+.profile-phone-sub{color:var(--muted);font-size:14px;margin-top:4px}
+.verified-pill-card{
+  display:flex;align-items:center;gap:12px;padding:13px 16px;
+  background:rgba(18,9,34,0.94);border:1.5px solid #9d2bff;border-radius:16px;
+  margin:16px 0;box-shadow:0 0 18px rgba(168,56,255,0.28);cursor:pointer;
+}
+.btn-logout-card{
+  width:100%;display:flex;align-items:center;gap:14px;padding:15px 18px;
+  background:rgba(24,10,20,0.88);border:1px solid #5a1d32;border-radius:16px;
+  color:#f87171;font-size:15px;font-weight:700;margin-top:14px;
+}
+.btn-logout-card .ac-chev{margin-left:auto;color:#b7a8d0}
+
+.add-hero{display:flex;align-items:center;gap:14px;margin:6px 0 16px}
+.add-hero-icon{
+  width:52px;height:52px;display:grid;place-items:center;color:#c45bff;
+  filter:drop-shadow(0 0 12px rgba(168,56,255,0.65));
+}
+.add-hero h1{font-size:26px;font-weight:900;font-style:italic;margin:0;letter-spacing:-0.5px}
+.add-hero h1 span{color:#c45bff}
+.add-hero p{font-size:13px;color:var(--muted);margin:3px 0 0}
+.search-pill{
+  display:flex;align-items:center;background:rgba(14,8,26,0.94);
+  border:1.5px solid #9d2bff;border-radius:28px;padding:4px 5px 4px 16px;margin-bottom:16px;
+  box-shadow:0 0 14px rgba(168,56,255,0.25);
+}
+.search-pill svg{color:#c45bff;flex:none;margin-right:10px}
+.search-pill input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:14px;min-width:0}
+.search-pill button{
+  height:42px;padding:0 22px;border-radius:22px;
+  background:linear-gradient(90deg,#7214f2,#a838ff);color:#fff;font-weight:700;font-size:14px;
+  box-shadow:0 0 16px rgba(168,56,255,0.6);
+}
+.qr-banner-card{
+  display:flex;align-items:center;gap:16px;padding:18px;border-radius:20px;
+  background:linear-gradient(135deg,rgba(92,28,178,0.62) 0%,rgba(28,11,56,0.94) 65%,rgba(168,56,255,0.48) 100%);
+  border:1.5px solid #b638ff;box-shadow:0 0 24px rgba(168,56,255,0.38);margin-bottom:14px;cursor:pointer;
+}
+.suggest-row{
+  display:flex;align-items:center;gap:14px;padding:12px 6px;
+  border-bottom:1px solid rgba(90,34,150,0.45);
+}
+.suggest-row:last-child{border-bottom:none}
+.mini-avatar{
+  width:52px;height:52px;border-radius:50%;
+  background:radial-gradient(circle,rgba(168,56,255,0.25),#0d061a);
+  border:2px solid #b638ff;box-shadow:0 0 14px rgba(168,56,255,0.45);
+  display:grid;place-items:center;color:#e9d5ff;flex:none;font-weight:800;
+}
+.status-dot{
+  display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:#22c55e;margin-right:5px;box-shadow:0 0 6px #22c55e;
+}
+.btn-add-sm{
+  height:38px;padding:0 16px;border-radius:20px;
+  background:linear-gradient(90deg,#7214f2,#a838ff);color:#fff;
+  font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;
+  box-shadow:0 0 14px rgba(168,56,255,0.5);
+}
+.btn-add-sm.added{background:#22123a;border:1px solid #9d2bff;box-shadow:none;color:#e9d5ff}
+
+.subpage-title{text-align:center;font-size:18px;font-weight:700;margin:8px 0 16px;position:relative}
+.subpage-title .inline-back{
+  position:absolute;left:0;top:50%;transform:translateY(-50%);
+  color:#c45bff;font-size:22px;padding:4px 8px;
+}
+
+.switch{position:relative;display:inline-block;width:46px;height:26px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#2a1b40;border-radius:26px;transition:.22s;cursor:pointer}
+.slider::before{
+  content:'';position:absolute;width:20px;height:20px;left:3px;bottom:3px;
+  background:#b7a8d0;border-radius:50%;transition:.22s;
+}
+.switch input:checked + .slider{
+  background:linear-gradient(90deg,#7214f2,#b638ff);box-shadow:0 0 12px rgba(168,56,255,0.65);
+}
+.switch input:checked + .slider::before{transform:translateX(20px);background:#ffffff}
+
+.radio-group{padding:14px 16px}
+.radio-group-title{font-size:14px;font-weight:600;margin-bottom:10px}
+.radio-opt{
+  display:flex;align-items:center;gap:12px;padding:7px 0;
+  font-size:14px;color:#eadffb;cursor:pointer;
+}
+.radio-opt input{
+  appearance:none;width:18px;height:18px;border-radius:50%;
+  border:2px solid #7c47b8;display:grid;place-items:center;margin:0;
+}
+.radio-opt input:checked{border-color:#c45bff;box-shadow:0 0 8px rgba(196,91,255,0.65)}
+.radio-opt input:checked::before{
+  content:'';width:8px;height:8px;border-radius:50%;background:#ffffff;
+}
+
+.bottom-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:min(480px,100%);height:76px;
+  background:linear-gradient(180deg,rgba(14,5,28,0.96) 0%,rgba(6,2,14,0.99) 100%);
+  backdrop-filter:blur(16px);
+  border-top:1.5px solid rgba(168,56,255,0.55);
+  border-radius:22px 22px 0 0;
+  display:grid;grid-template-columns:1fr 1fr 72px 1fr 1fr;
+  align-items:center;
+  padding:4px 6px env(safe-area-inset-bottom);z-index:12;
+}
+.b-item{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;color:#9a8ab8;font-size:10.5px;font-weight:600;position:relative;height:100%;
+}
+.b-item svg{width:22px;height:22px}
+.b-item.sel{color:#d07bff;font-weight:800}
+.b-item.sel svg{color:#c45bff;filter:drop-shadow(0 0 10px rgba(196,91,255,0.9))}
+.b-item.sel::after{
+  content:'';position:absolute;bottom:2px;width:36px;height:3px;
+  border-radius:3px;background:#c45bff;box-shadow:0 0 10px #c45bff;
+}
+.b-plus-wrap{
+  display:flex;align-items:center;justify-content:center;height:100%;
+}
+.b-plus-btn{
+  width:56px;height:56px;border-radius:18px;
+  background:radial-gradient(circle at 35% 30%,rgba(196,91,255,0.35),rgba(20,6,40,0.95));
+  border:2px solid #c45bff;
+  box-shadow:0 0 22px rgba(182,56,255,0.75),inset 0 0 12px rgba(182,56,255,0.35);
+  display:grid;place-items:center;color:#f3e8ff;font-size:32px;font-weight:700;line-height:1;
+  transition:transform .14s;
+}
+.b-plus-btn:active{transform:scale(0.92)}
+
+.chat-screen{
+  position:fixed;inset:0;z-index:30;
+  display:none;flex-direction:column;
+  max-width:480px;margin:auto;
+  background:#05020a;
+}
+.chat-screen.open{display:flex}
+.chat-top{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 14px;
+  background:rgba(14,5,28,0.97);
+  border-bottom:1.5px solid rgba(168,56,255,0.45);
+  flex:none;
+}
+.chat-peer-avatar{
+  width:42px;height:42px;border-radius:50%;flex:none;
+  background:radial-gradient(circle,rgba(168,56,255,0.3),#130724);
+  border:2px solid #b638ff;display:grid;place-items:center;color:#f3e8ff;font-weight:800;
+}
+.chat-peer-info{flex:1;min-width:0}
+.chat-peer-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15.5px;font-weight:800;color:#fff}
+.chat-peer-sub{font-size:11.5px;color:#c45bff;font-weight:600;display:flex;align-items:center;gap:5px}
+
+.chat-msgs{
+  flex:1;overflow-y:auto;
+  display:flex;flex-direction:column;gap:8px;
+  padding:16px 14px;
+  background:
+    radial-gradient(circle at 18% 15%,rgba(168,56,255,0.16),transparent 45%),
+    radial-gradient(circle at 82% 85%,rgba(196,91,255,0.12),transparent 45%),
+    #06020c;
+}
+.chat-empty-note{
+  margin:auto;text-align:center;color:var(--muted);font-size:13px;
+  background:rgba(20,9,38,0.9);border:1.5px solid #9d2bff;
+  padding:14px 18px;border-radius:16px;
+}
+.msg-bubble{
+  padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.35;
+  max-width:80%;word-break:break-word;
+  box-shadow:0 4px 14px rgba(0,0,0,0.4);
+}
+.msg-mine{
+  background:linear-gradient(135deg,#7214f2,#a838ff);
+  color:#fff;align-self:flex-end;border-bottom-right-radius:4px;
+}
+.msg-other{
+  background:#170b2b;border:1.5px solid #7d25d9;
+  color:#f3e8ff;align-self:flex-start;border-bottom-left-radius:4px;
+}
+.msg-time{display:block;font-size:10px;opacity:0.75;margin-top:4px;text-align:right}
+
+.chat-composer-wrap{
+  padding:8px 12px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(10,4,20,0.98);
+  border-top:1.5px solid rgba(168,56,255,0.45);
+  flex:none;
+}
+.chat-composer{display:flex;align-items:center;gap:8px;width:100%}
+.chat-text-inp{
+  flex:1;min-width:0;height:44px;padding:0 16px;border-radius:22px;
+  background:#150a26;border:1.5px solid #8c28f0;color:#fff;font-size:14.5px;outline:none;
+}
+.chat-text-inp:focus{border-color:#d07bff;box-shadow:0 0 10px rgba(182,56,255,0.4)}
+.chat-send-btn{
+  flex:none;height:44px;padding:0 18px;border-radius:22px;
+  background:linear-gradient(90deg,#7214f2,#a838ff);color:#fff;font-size:14px;font-weight:700;
+  white-space:nowrap;box-shadow:0 0 16px rgba(168,56,255,0.55);
+}
+
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,0.78);backdrop-filter:blur(6px);
+  z-index:25;display:none;align-items:center;justify-content:center;padding:16px;
+}
+.modal-backdrop.open{display:flex}
+.modal-box{
+  width:100%;max-width:420px;background:#120822;border:1.5px solid #b638ff;
+  border-radius:22px;padding:18px;box-shadow:0 0 32px rgba(168,56,255,0.5);
+  max-height:85dvh;overflow-y:auto;
+}
+.qr-box{
+  width:168px;height:168px;margin:16px auto;padding:12px;background:#fff;
+  border-radius:16px;display:grid;place-items:center;box-shadow:0 0 24px rgba(182,56,255,0.55);
+}
+.hide{display:none!important}
+.toast{
+  position:fixed;z-index:40;bottom:92px;left:50%;transform:translateX(-50%);
+  background:#1e0d38;border:1.5px solid #b638ff;box-shadow:0 0 20px rgba(168,56,255,0.55);
+  color:#fff;border-radius:14px;padding:11px 18px;font-size:13px;display:none;
+  width:max-content;max-width:88%;
+}
+</style>
+</head>
+<body>
+
+<div class="app-bg">
+  <div class="brush-top-left"></div>
+  <div class="brush-mid-right"></div>
+  <div class="brush-bottom-right"></div>
+  <div class="brush-bottom-left"></div>
+  <svg class="watermark-crown" viewBox="0 0 120 96" fill="none">
+    <path d="M18 72L10 30L38 48L60 18L82 48L110 30L102 72H18Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M22 84H98" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="10" cy="24" r="5" fill="currentColor"/>
+    <circle cx="60" cy="12" r="6" fill="currentColor"/>
+    <circle cx="110" cy="24" r="5" fill="currentColor"/>
+  </svg>
+</div>
+
+<section class="lock-overlay hide" id="maintenanceScreen">
+  <div class="lock-card">
+    <div style="font-size:38px;margin-bottom:8px">🛠️</div>
+    <h2 style="margin:0 0 8px;font-size:21px" id="maintTitle">amigoCoin em manutenção</h2>
+    <p class="ac-sub" style="white-space:normal;line-height:1.5;margin-bottom:16px" id="maintDesc">O sistema está passando por ajustes no momento.</p>
+    <button class="btn-neon" style="height:46px;font-size:14px" onclick="location.reload()">Atualizar</button>
+  </div>
+</section>
+
+<section class="auth" id="auth">
+  <div class="auth-hero">
+    <svg class="auth-crown" viewBox="0 0 120 92" fill="none">
+      <defs>
+        <linearGradient id="crownGrad" x1="10" y1="10" x2="110" y2="85" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#d8b4fe"/>
+          <stop offset="50%" stop-color="#a838ff"/>
+          <stop offset="100%" stop-color="#581c87"/>
+        </linearGradient>
+      </defs>
+      <path d="M20 68L12 28L39 46L60 16L81 46L108 28L100 68H20Z" fill="url(#crownGrad)" stroke="#e9d5ff" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M22 78C45 73 75 73 98 78" stroke="#b638ff" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="11" cy="23" r="5.5" fill="#f3e8ff"/>
+      <circle cx="60" cy="11" r="6.5" fill="#ffffff"/>
+      <circle cx="109" cy="23" r="5.5" fill="#f3e8ff"/>
+    </svg>
+    <div class="auth-wordmark"><span class="w-amigo">amigo</span><span class="w-coin">Coin</span></div>
+    <p class="auth-tagline">Conectando você com o mundo!</p>
+  </div>
+
+  <div class="mode-switch" role="tablist">
+    <button type="button" class="mode-btn active" id="tabSignIn" onclick="setAuthMode('signin')">Entrar</button>
+    <button type="button" class="mode-btn" id="tabSignUp" onclick="setAuthMode('signup')">Criar conta</button>
+  </div>
+
+  <div class="auth-form">
+    <div class="input-wrap hide" id="nameWrap">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg>
+      <input id="signupName" type="text" autocomplete="nickname" placeholder="Seu nome único (sem repetir) *" onkeyup="if(event.key==='Enter')submitAuth()">
+    </div>
+
+    <div class="input-wrap" id="emailWrap">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      <input id="loginId" type="email" autocomplete="email" placeholder="Seu e-mail *" onkeyup="if(event.key==='Enter')submitAuth()">
+    </div>
+
+    <div class="input-wrap" id="passWrap">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4Zm2 8a1.5 1.5 0 1 1 1.5-1.5A1.5 1.5 0 0 1 12 15Z"/></svg>
+      <input id="loginPass" type="password" autocomplete="current-password" placeholder="Sua senha *" onkeyup="if(event.key==='Enter')submitAuth()">
+      <button type="button" class="eye-btn" onclick="togglePass()" aria-label="Mostrar senha">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+      </button>
+    </div>
+
+    <div class="input-wrap hide" id="confirmWrap">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4Zm2 8a1.5 1.5 0 1 1 1.5-1.5A1.5 1.5 0 0 1 12 15Z"/></svg>
+      <input id="loginPassConfirm" type="password" autocomplete="new-password" placeholder="Confirme sua senha *" onkeyup="if(event.key==='Enter')submitAuth()">
+    </div>
+
+    <div class="auth-error" id="authError"></div>
+
+    <button class="btn-neon" id="authSubmitBtn" onclick="submitAuth()">
+      <span id="authSubmitText">Entrar</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+
+    <div class="divider-ou">ou</div>
+
+    <button class="btn-google" id="googleLoginBtn" onclick="loginGoogle()">
+      <svg width="20" height="20" viewBox="0 0 24 24">
+        <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82Z"/>
+        <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24Z"/>
+        <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09Z"/>
+        <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96Z"/>
+      </svg>
+      <span>Entrar com o Google</span>
+    </button>
+
+    <button class="auth-forgot" onclick="notify('A recuperação de senha será enviada para seu e-mail.')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4Z"/></svg>
+      <span>Esqueci minha senha</span>
+    </button>
+  </div>
+
+  <div class="auth-sign">
+    <span>amigoCoin_</span>
+    <svg width="24" height="20" viewBox="0 0 120 96" fill="none">
+      <path d="M18 72L10 30L38 48L60 18L82 48L110 30L102 72H18Z" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M22 84H98" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+    </svg>
+  </div>
+</section>
+
+<main class="shell hide" id="app">
+  <header class="top-header">
+    <div class="top-bar">
+      <div class="top-left">
+        <button class="back-btn hide" id="topBackBtn" onclick="goBack()" aria-label="Voltar">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <div class="brand-logo" onclick="go('chats')" style="cursor:pointer">
+          <svg class="crown-svg" width="38" height="30" viewBox="0 0 120 96" fill="none">
+            <defs>
+              <linearGradient id="topCrownGrad" x1="0" y1="0" x2="120" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#e9d5ff"/>
+                <stop offset="55%" stop-color="#b638ff"/>
+                <stop offset="100%" stop-color="#6b21a8"/>
+              </linearGradient>
+            </defs>
+            <path d="M18 72L10 30L38 48L60 18L82 48L110 30L102 72H18Z" fill="url(#topCrownGrad)" stroke="#f3e8ff" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M22 84H98" stroke="#c45bff" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="10" cy="23" r="6" fill="#f3e8ff"/>
+            <circle cx="60" cy="11" r="7" fill="#ffffff"/>
+            <circle cx="110" cy="23" r="6" fill="#f3e8ff"/>
+          </svg>
+          <span><span class="w-amigo">amigo</span><span class="w-coin">Coin</span></span>
+        </div>
+        <span class="sync-pill local" id="syncBadge">Local</span>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-box-neon" onclick="openVerifiedModal()" aria-label="Ver verificados" title="Ver verificados">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </button>
+        <button class="icon-box-neon" onclick="document.getElementById('statusFile').click()" aria-label="Câmera e status">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+        </button>
+        <button class="icon-box-neon" onclick="go('add')" aria-label="Buscar amigos">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="top-tabs" id="topTabs">
+      <button class="top-tab sel" data-p="chats" onclick="go('chats')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+        <span>Conversas</span>
+      </button>
+      <button class="top-tab" data-p="updates" onclick="go('updates')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Atualizações</span>
+      </button>
+      <button class="top-tab" data-p="communities" onclick="go('communities')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        <span>Comunidades</span>
+      </button>
+      <button class="top-tab" data-p="calls" onclick="go('calls')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+        <span>Ligações</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="page flush on" id="chats">
+    <div id="adminNoticeBanner" style="padding:8px 12px 0"></div>
+
+    <div class="stories-strip" id="storiesStrip">
+      <div class="story-item" onclick="document.getElementById('statusFile').click()">
+        <div class="story-ring add-ring">+</div>
+        <div class="story-label wrap2">Adicionar<br>Status</div>
+      </div>
+
+      <div class="story-item" onclick="go('updates')">
+        <div class="story-ring">
+          <svg width="32" height="26" viewBox="0 0 120 96" fill="none">
+            <path d="M18 72L10 30L38 48L60 18L82 48L110 30L102 72H18Z" stroke="#c45bff" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M22 84H98" stroke="#c45bff" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="story-label">Meu Status</div>
+      </div>
+
+      <div class="story-item" onclick="openVerifiedModal()">
+        <div class="story-ring">
+          <span style="font-size:22px;font-weight:900;color:#e9d5ff">✓</span>
+        </div>
+        <div class="story-label">Verificados</div>
+      </div>
+    </div>
+
+    <div id="friendChatList"></div>
+
+    <div id="chatsEmpty" class="hero-empty" style="padding-top:26px">
+      <h2>Seja bem-vindo(a)!</h2>
+      <p>Suas conversas aparecerão aqui.<br>Adicione amigos pelo ID de 8 dígitos para conversar.</p>
+      <button class="btn-pill-glow" onclick="go('add')">
+        <span>Adicionar amigo</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="page" id="updates">
+    <div class="hero-empty" style="padding-top:20px">
+      <div class="hero-emblem ring">
+        <svg width="64" height="54" viewBox="0 0 120 96" fill="none">
+          <path d="M18 72L10 30L38 48L60 18L82 48L110 30L102 72H18Z" stroke="#c45bff" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M22 84H98" stroke="#c45bff" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+        <div style="position:absolute;bottom:-2px;right:-2px;width:34px;height:34px;border-radius:50%;background:#0a0514;border:2px solid #b638ff;display:grid;place-items:center;color:#e9d5ff;font-weight:900;font-size:22px">+</div>
+      </div>
+      <h2>Atualizações</h2>
+      <p>Compartilhe momentos<br>com seus amigos!</p>
+      <button class="btn-pill-glow" onclick="document.getElementById('statusFile').click()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+        <span>Adicionar atualização</span>
+      </button>
+      <input class="hide" id="statusFile" type="file" accept="image/*,video/*" onchange="addStatus(this)">
+    </div>
+
+    <div class="sec-bar">
+      <h3>Eventos e novidades</h3>
+      <span class="link-more" onclick="openVerifiedModal()">Verificados ›</span>
+    </div>
+    <div id="eventsFeedList"></div>
+
+    <div id="statusFeedList"></div>
+
+    <div class="sec-bar" style="border-bottom:1px solid #35165c;padding-bottom:12px">
+      <h3>Status vistos</h3>
+      <span class="ac-chev">⌄</span>
+    </div>
+  </section>
+
+  <section class="page" id="communities">
+    <div class="hero-empty" style="padding-top:20px">
+      <div class="hero-emblem" style="width:136px;height:110px">
+        <svg width="130" height="104" viewBox="0 0 140 110" fill="none">
+          <circle cx="44" cy="38" r="15" fill="#7c1aff"/>
+          <path d="M18 76C18 62 30 55 44 55C58 55 70 62 70 76" fill="#7c1aff"/>
+          <circle cx="96" cy="38" r="15" fill="#7c1aff"/>
+          <path d="M70 76C70 62 82 55 96 55C110 55 122 62 122 76" fill="#7c1aff"/>
+          <circle cx="70" cy="30" r="18" fill="#b638ff"/>
+          <path d="M38 78C38 61 52 52 70 52C88 52 102 61 102 78" fill="#b638ff"/>
+        </svg>
+      </div>
+      <h2>Comunidades</h2>
+      <p>Junte-se a comunidades<br>e compartilhe seus interesses!</p>
+      <button class="btn-pill-glow" onclick="notify('Comunidades sincronizadas em microcoin!')">
+        <span>Explorar comunidades</span>
+      </button>
+    </div>
+
+    <div class="sec-bar">
+      <h3>Minhas comunidades</h3>
+      <span class="link-more" onclick="notify('Comunidade oficial exibida')">Ver mais ›</span>
+    </div>
+
+    <div class="ac-card glow">
+      <div class="ac-row">
+        <div class="mini-avatar" style="border-radius:14px">♛</div>
+        <div class="ac-grow">
+          <div class="ac-title">amigoCoin Oficial <span class="ver-badge">✓ Oficial</span></div>
+          <div class="ac-sub">Comunidade oficial</div>
+        </div>
+        <button class="btn-add-sm" id="joinCommBtn" onclick="toggleJoinComm()">Entrar</button>
+      </div>
+    </div>
+
+    <div id="adminCommunitiesList"></div>
+  </section>
+
+  <section class="page" id="calls">
+    <div class="hero-empty" style="padding-top:20px">
+      <h2>Ligações</h2>
+      <p>Faça ligações de voz<br>e vídeo com seus amigos!</p>
+
+      <div class="call-actions">
+        <button class="btn-outline-neon" onclick="startCall('voz')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+          <span>Ligação de voz</span>
+        </button>
+        <button class="btn-outline-neon" onclick="startCall('vídeo')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+          <span>Ligação de vídeo</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sec-bar">
+      <h3>Recentes</h3>
+      <span class="link-more">Ver mais ›</span>
+    </div>
+    <div id="callsHistoryList">
+      <p style="text-align:center;color:var(--muted);font-size:13px;padding:18px 0">Nenhuma ligação recente</p>
+    </div>
+  </section>
+
+  <section class="page" id="profile">
+    <div class="profile-top">
+      <div class="avatar-ring" onclick="document.getElementById('avatarInput').click()">
+        <img id="avatarImg" class="avatar-img" alt="Foto de perfil">
+        <svg id="avatarCrown" width="58" height="48" viewBox="0 0 120 96" fill="none">
+          <path d="M18 72L10 30L38 48L60 18L82 48L110 30L102 72H18Z" stroke="#c45bff" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M22 84H98" stroke="#c45bff" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+        <div class="cam-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+        </div>
+      </div>
+      <input type="file" id="avatarInput" class="hide" accept="image/*" onchange="changeAvatar(this)">
+
+      <div class="profile-name-row" onclick="openEditProfile()" style="cursor:pointer">
+        <span id="profileName">JogadorFF</span>
+        <span id="profileVerBadge"></span>
+        <span id="profileVipBadge"></span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="#c45bff"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+      </div>
+      <div class="profile-phone-sub" id="profilePhone">jogador@amigo.coin</div>
+      <div class="code-chip" id="profileFriendCode" onclick="copyFriendCode()" style="cursor:pointer" title="Toque para copiar">ID: 84920153</div>
+      <div class="ac-sub" id="profileBio" style="margin-top:6px;color:#d8b4fe">Deus é fiel! 🙏</div>
+    </div>
+
+    <div class="verified-pill-card" onclick="openVerifiedModal()">
+      <svg width="26" height="22" viewBox="0 0 120 96" fill="none">
+        <path d="M18 72L10 30L38 48L60 18L82 48L110 30L102 72H18Z" stroke="#c45bff" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M22 84H98" stroke="#c45bff" stroke-width="8" stroke-linecap="round"/>
+      </svg>
+      <span style="font-weight:700;font-size:15px" id="verifiedStatusText">Ver verificados</span>
+      <span class="ac-chev" style="margin-left:auto">›</span>
+    </div>
+
+    <div class="ac-card">
+      <div class="ac-row clickable" onclick="openEditProfile()">
+        <div class="ac-grow"><div class="ac-title">Meu perfil</div><div class="ac-sub">Nome, foto e recado</div></div>
+        <span class="ac-chev">›</span>
+      </div>
+      <div class="ac-row clickable" onclick="go('privacy')">
+        <div class="ac-grow"><div class="ac-title">Privacidade</div><div class="ac-sub">Quem pode ver minhas informações</div></div>
+        <span class="ac-chev">›</span>
+      </div>
+      <div class="ac-row clickable" onclick="go('notifications')">
+        <div class="ac-grow"><div class="ac-title">Notificações</div><div class="ac-sub">Mensagens, sons e vibrações</div></div>
+        <span class="ac-chev">›</span>
+      </div>
+      <div class="ac-row clickable" onclick="go('appearance')">
+        <div class="ac-grow"><div class="ac-title">Aparência</div><div class="ac-sub">Tema, papel de parede e mais</div></div>
+        <span class="ac-chev">›</span>
+      </div>
+      <div class="ac-row clickable" onclick="go('storage')">
+        <div class="ac-grow"><div class="ac-title">Armazenamento e dados</div><div class="ac-sub">Uso de rede e armazenamento</div></div>
+        <span class="ac-chev">›</span>
+      </div>
+    </div>
+
+    <button class="btn-logout-card" onclick="logout()">
+      <span>Sair da conta</span>
+      <span class="ac-chev">›</span>
+    </button>
+  </section>
+
+  <section class="page" id="add">
+    <div class="add-hero">
+      <div class="add-hero-icon">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="currentColor"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      </div>
+      <div>
+        <h1>Adicionar <span>amigo</span></h1>
+        <p>Digite o número de 8 caracteres ou nome único</p>
+      </div>
+    </div>
+
+    <div class="search-pill">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="friendQuery" placeholder="Número de 8 dígitos ou nome..." onkeyup="if(event.key==='Enter')searchFriend()">
+      <button onclick="searchFriend()">Buscar</button>
+    </div>
+
+    <div class="qr-banner-card" onclick="openQrModal()">
+      <div class="ac-grow">
+        <div class="ac-title" style="font-size:16px">Compartilhar meu código</div>
+        <div class="ac-sub" id="qrBannerCode" style="color:#e9d5ff">Seu código de 8 dígitos: 84920153</div>
+      </div>
+      <span class="ac-chev" style="color:#fff">›</span>
+    </div>
+
+    <div id="searchResults"></div>
+  </section>
+
+  <section class="page" id="settings">
+    <div class="subpage-title"><button class="inline-back" onclick="go('profile')">‹</button>Configurações</div>
+    <div class="ac-card">
+      <div class="ac-row clickable" onclick="go('profile')"><div class="ac-grow"><div class="ac-title">Conta</div><div class="ac-sub">Perfil e informações pessoais</div></div><span class="ac-chev">›</span></div>
+      <div class="ac-row clickable" onclick="go('privacy')"><div class="ac-grow"><div class="ac-title">Privacidade</div><div class="ac-sub">Controle de visibilidade</div></div><span class="ac-chev">›</span></div>
+      <div class="ac-row clickable" onclick="go('notifications')"><div class="ac-grow"><div class="ac-title">Notificações</div><div class="ac-sub">Sons e alertas</div></div><span class="ac-chev">›</span></div>
+      <div class="ac-row clickable" onclick="go('appearance')"><div class="ac-grow"><div class="ac-title">Aparência</div><div class="ac-sub">Tema roxo neon</div></div><span class="ac-chev">›</span></div>
+      <div class="ac-row clickable" onclick="go('storage')"><div class="ac-grow"><div class="ac-title">Armazenamento e dados</div><div class="ac-sub">Uso de rede e espaço</div></div><span class="ac-chev">›</span></div>
+    </div>
+  </section>
+
+  <section class="page" id="privacy">
+    <div class="subpage-title"><button class="inline-back" onclick="go('profile')">‹</button>Privacidade</div>
+    <div class="ac-card">
+      <div class="radio-group" style="border-bottom:1px solid rgba(72,26,122,0.6)">
+        <div class="radio-group-title">Quem pode ver meu número?</div>
+        <label class="radio-opt"><input type="radio" name="pNum"> Todos</label>
+        <label class="radio-opt"><input type="radio" name="pNum" checked> Meus contatos</label>
+        <label class="radio-opt"><input type="radio" name="pNum"> Ninguém</label>
+      </div>
+      <div class="ac-row">
+        <div class="ac-grow"><div class="ac-title">Visto por último</div><div class="ac-sub">Mostrar atividade online</div></div>
+        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+      </div>
+      <div class="ac-row">
+        <div class="ac-grow"><div class="ac-title">Foto do perfil</div><div class="ac-sub">Visível para contatos</div></div>
+        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="notifications">
+    <div class="subpage-title"><button class="inline-back" onclick="go('profile')">‹</button>Notificações</div>
+    <div class="ac-card">
+      <div class="ac-row"><div class="ac-grow"><div class="ac-title">Notificações de mensagens</div></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+      <div class="ac-row"><div class="ac-grow"><div class="ac-title">Sons de notificação</div></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+      <div class="ac-row"><div class="ac-grow"><div class="ac-title">Vibrar</div></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+    </div>
+  </section>
+
+  <section class="page" id="appearance">
+    <div class="subpage-title"><button class="inline-back" onclick="go('profile')">‹</button>Aparência</div>
+    <div class="ac-card">
+      <div class="ac-row"><div class="ac-grow"><div class="ac-title">Tema</div><div class="ac-sub">Roxo Neon (Padrão)</div></div><span style="background:#46167d;color:#f3e8ff;padding:5px 11px;border-radius:14px;font-size:12px;font-weight:700">Ativo</span></div>
+    </div>
+  </section>
+
+  <section class="page" id="storage">
+    <div class="subpage-title"><button class="inline-back" onclick="go('profile')">‹</button>Armazenamento e dados</div>
+    <div class="ac-card">
+      <div style="padding:16px">
+        <div class="ac-title">Uso de armazenamento</div>
+        <div style="height:8px;border-radius:8px;background:#2a1742;margin:12px 0 8px;overflow:hidden">
+          <div style="width:24%;height:100%;border-radius:8px;background:linear-gradient(90deg,#7214f2,#d07bff)"></div>
+        </div>
+        <div class="ac-sub">Sincronizado com microcoin</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav hide" id="bottom">
+  <button class="b-item sel" data-p="chats" onclick="go('chats')">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    <span>Início</span>
+  </button>
+  <button class="b-item" data-p="communities" onclick="go('communities')">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+    <span>Grupos</span>
+  </button>
+  <div class="b-plus-wrap">
+    <button type="button" class="b-plus-btn" onclick="go('add')" aria-label="Adicionar amigo">+</button>
+  </div>
+  <button class="b-item" data-p="updates" onclick="go('updates')">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+    <span>Conversas</span>
+  </button>
+  <button class="b-item" data-p="profile" onclick="go('profile')">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg>
+    <span>Perfil</span>
+  </button>
+</nav>
+
+<section class="chat-screen" id="chatScreen">
+  <div class="chat-top">
+    <button class="back-btn" onclick="closeChatScreen()" aria-label="Voltar para conversas">‹</button>
+    <div class="chat-peer-avatar" id="chatPeerAvatar">A</div>
+    <div class="chat-peer-info">
+      <div class="chat-peer-name">
+        <span id="chatPeerName">Conversa</span>
+        <span id="chatPeerVerifiedSlot"></span>
+      </div>
+      <div class="chat-peer-sub"><span class="status-dot" style="margin-right:0"></span><span id="chatPeerSub">amigoCoin • Online</span></div>
+    </div>
+  </div>
+
+  <div class="chat-msgs" id="chatMessagesBox"></div>
+
+  <div class="chat-composer-wrap">
+    <div class="chat-composer">
+      <input id="chatMsgInput" class="chat-text-inp" placeholder="Digite uma mensagem..." onkeyup="if(event.key==='Enter')sendChatMessage()">
+      <button type="button" class="chat-send-btn" onclick="sendChatMessage()">Enviar</button>
+    </div>
+  </div>
+</section>
+
+<div class="modal-backdrop" id="qrModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box" style="text-align:center">
+    <div class="brand-logo" style="font-size:22px;justify-content:center">
+      <span><span class="w-amigo">amigo</span><span class="w-coin">Coin</span></span>
+    </div>
+    <p class="ac-sub" style="margin-top:6px">Mande seu número de 8 caracteres para seu amigo</p>
+    <div class="qr-box">
+      <svg width="144" height="144" viewBox="0 0 24 24" fill="#090512">
+        <path d="M3 11h8V3H3v8zm2-6h4v4H5V5zM3 21h8v-8H3v8zm2-6h4v4H5v-4zm8-12v8h8V3h-8zm6 6h-4V5h4v4zm-5.99 4h2v2h-2zm2 2h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2zm2 2h2v2h-2zm-4 0h2v2h-2zm2-6h2v2h-2zm2 2h2v2h-2z"/>
+      </svg>
+    </div>
+    <div class="ac-title" id="qrUserName" style="font-size:17px">JogadorFF</div>
+    <div class="ac-sub" id="qrUserHandle" style="margin-bottom:6px">@jogadorff</div>
+    <div class="code-chip" id="qrFriendCode" style="margin:0 auto 16px">ID: 84920153</div>
+    <button class="btn-neon" style="height:46px;font-size:15px" onclick="document.getElementById('qrModal').classList.remove('open');copyFriendCode()">Copiar código de 8 dígitos</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="verifiedModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <h3 style="margin:0;font-size:18px">✓ Contas Verificadas</h3>
+      <button class="ac-chev" onclick="document.getElementById('verifiedModal').classList.remove('open')">✕</button>
+    </div>
+    <p class="ac-sub" style="white-space:normal;margin-bottom:12px">Qualquer amigo ou pessoa no amigoCoin pode ver quem está verificado.</p>
+    <div id="verifiedUsersList"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="editProfileModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box">
+    <h3 style="margin:0 0 14px;font-size:18px">Editar perfil</h3>
+    <input id="editNameInput" class="chat-text-inp" style="width:100%;margin-bottom:10px;border-radius:14px" placeholder="Seu nome único">
+    <input id="editBioInput" class="chat-text-inp" style="width:100%;margin-bottom:16px;border-radius:14px" placeholder="Seu recado">
+    <button class="btn-neon" style="height:46px;font-size:15px" onclick="saveProfile()">Salvar alterações</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+import { getDatabase, ref, set, push, onValue } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
+import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBhPYFmWINRTCxxeau1cHhVWMejhJhirbI",
+  authDomain: "chat01-beec4.firebaseapp.com",
+  databaseURL: "https://chat01-beec4-default-rtdb.firebaseio.com",
+  projectId: "chat01-beec4",
+  storageBucket: "chat01-beec4.firebasestorage.app",
+  messagingSenderId: "412996303539",
+  appId: "1:412996303539:web:e5e4bc29b671afd4740ec6"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: "select_account" });
+
+const ROOT = "microcoin";
+const LOCAL_KEY = "amigocoin_full_v1";
+const SESSION_KEY = "amigocoin_full_session_v1";
+
+let authMode = "signin";
+let pageHistory = ["chats"];
+let activeFriendKey = null;
+let hasActiveDeviceSession = false;
+
+let currentUser = {
+  uid: "u_jogadorff",
+  code8: "84920153",
+  name: "JogadorFF",
+  contact: "jogador@amigo.coin",
+  bio: "Deus é fiel! 🙏",
+  verified: true,
+  badge: "Verificado",
+  vip: false,
+  joinedComm: false,
+  creationDevice: null
+};
+
+let appData = {
+  users: {},
+  accounts: {},
+  usedCodes: {},
+  friends: {},
+  messages: {},
+  statuses: {},
+  calls: {},
+  announcements: {},
+  events: {},
+  communities: {},
+  banned: {},
+  config: { maintenance: false, features: { chat: true, calls: true, statuses: true } }
+};
+
+function detectCreationDevice() {
+  const ua = navigator.userAgent || "";
+  const nowStr = new Date().toLocaleString("pt-BR");
+  let brand = "Não identificado";
+  let model = "Não identificado";
+  let os = "Não identificado";
+  let osVersion = "";
+  let reliability = "Sem informação confiável disponível pela plataforma";
+
+  const androidMatch = ua.match(/Android\s+([\d.]+)/i);
+  if (androidMatch) {
+    os = "Android";
+    osVersion = androidMatch[1];
+    const buildPart = ua.split(";").map(s => s.trim()).find(p => !/^Android/i.test(p) && !/^Linux/i.test(p) && !/^wv$/i.test(p) && !/Build\//i.test(p) && !/AppleWebKit/i.test(p) && !/Version\//i.test(p) && !/Chrome/i.test(p) && !/Safari/i.test(p) && !/Mobile/i.test(p));
+    if (buildPart && buildPart.length >= 2 && buildPart.length <= 45) {
+      model = buildPart;
+      reliability = "Identificado via navegador/plataforma no cadastro";
+    }
+    if (/SM-|SAMSUNG|GALAXY/i.test(model) || /Samsung/i.test(ua)) brand = "Samsung";
+    else if (/LG/i.test(model)) brand = "LG";
+    else if (/MOTO|MOTOROLA/i.test(model)) brand = "Motorola";
+    else if (/REDMI|XIAOMI|POCO/i.test(model)) brand = "Xiaomi";
+  } else if (/iPhone|iPad|iPod/i.test(ua)) {
+    os = "iOS";
+    brand = "Apple";
+    model = /iPad/i.test(ua) ? "iPad" : "iPhone";
+    reliability = "Identificado via plataforma no cadastro";
+  }
+
+  return { brand, model, os, osVersion, createdAt: nowStr, identifiedAt: nowStr, reliability };
+}
+
+function collectAllUsedCodes() {
+  const used = new Set();
+  Object.values(appData.usedCodes || {}).forEach(v => { if (/^\d{8}$/.test(String(v || ""))) used.add(String(v)); });
+  Object.values(appData.users || {}).forEach(u => { if (/^\d{8}$/.test(String(u?.code8 || ""))) used.add(String(u.code8)); });
+  Object.values(appData.accounts || {}).forEach(a => { if (/^\d{8}$/.test(String(a?.code8 || ""))) used.add(String(a.code8)); });
+  return used;
+}
+
+function generateUnique8DigitCode() {
+  const used = collectAllUsedCodes();
+  let code = "";
+  let tries = 0;
+  do { code = String(Math.floor(10000000 + Math.random() * 90000000)); tries++; } while (used.has(code) && tries < 500);
+  return code;
+}
+
+function isNameTaken(candidateName, excludeUid = "") {
+  const norm = String(candidateName || "").trim().toLowerCase();
+  if (!norm) return false;
+  return Object.values(appData.users || {}).some(u => u && u.uid !== excludeUid && String(u.name || "").trim().toLowerCase() === norm);
+}
+
+function loadLocalFallback() {
+  const saved = JSON.parse(localStorage.getItem(LOCAL_KEY) || "null");
+  if (saved?.currentUser) currentUser = { ...currentUser, ...saved.currentUser };
+  if (saved?.appData) appData = { ...appData, ...saved.appData };
+  const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+  if (session?.uid) { hasActiveDeviceSession = true; currentUser = { ...currentUser, ...session }; }
+}
+
+function saveLocalFallback() {
+  localStorage.setItem(LOCAL_KEY, JSON.stringify({ currentUser, appData }));
+  if (hasActiveDeviceSession) localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+}
+
+function setSyncBadge(live) {
+  const b = document.getElementById("syncBadge");
+  if (!b) return;
+  b.textContent = live ? "microcoin Live" : "Local";
+  b.classList.toggle("local", !live);
+}
+
+async function fbSet(path, val) {
+  saveLocalFallback();
+  try { await set(ref(db, `${ROOT}/${path}`), val); setSyncBadge(true); } catch (_) { setSyncBadge(false); }
+}
+
+async function fbPush(path, val) {
+  saveLocalFallback();
+  try { const r = push(ref(db, `${ROOT}/${path}`)); await set(r, val); setSyncBadge(true); }
+  catch (_) {
+    const parts = path.split("/");
+    let target = appData;
+    for (const p of parts) { target[p] = target[p] || {}; target = target[p]; }
+    target["loc_" + Date.now()] = val;
+    saveLocalFallback();
+    renderAll();
+    setSyncBadge(false);
+  }
+}
+
+function isCurrentUserBanned() {
+  const candidates = [currentUser.name, currentUser.contact, currentUser.uid]
+    .map(x => String(x || "").trim().toLowerCase())
+    .filter(Boolean);
+  return Object.values(appData.banned || {}).some(b => candidates.includes(String(b.handle || "").trim().toLowerCase()));
+}
+
+function forceLockByBan() {
+  hasActiveDeviceSession = false;
+  localStorage.removeItem(SESSION_KEY);
+  document.getElementById("chatScreen").classList.remove("open");
+  document.getElementById("app").classList.add("hide");
+  document.getElementById("bottom").classList.add("hide");
+  document.getElementById("auth").classList.remove("hide");
+  document.getElementById("authError").textContent = "Esta conta foi banida pela administração.";
+}
+
+function findUserRecord({ uid = "", code8 = "", name = "" } = {}) {
+  const users = Object.values(appData.users || {});
+  if (uid) {
+    const byUid = users.find(u => u && u.uid === uid);
+    if (byUid) return byUid;
+  }
+  if (code8) {
+    const byCode = users.find(u => u && String(u.code8 || "") === String(code8));
+    if (byCode) return byCode;
+  }
+  if (name) {
+    const byName = users.find(u => u && String(u.name || "").trim().toLowerCase() === String(name).trim().toLowerCase());
+    if (byName) return byName;
+  }
+  return null;
+}
+
+function getVerifiedBadgeHtml(userObj) {
+  if (!userObj) return "";
+  const isVer = Boolean(userObj.verified || userObj.badge);
+  if (!isVer) return "";
+  const label = userObj.badge || "Verificado";
+  const isGold = /Oficial|Criador|Parceiro|Especial|Admin/i.test(label);
+  return `<span class="ver-badge ${isGold ? "gold" : ""}">✓ ${esc(label)}</span>`;
+}
+
+function subscribeMicrocoin() {
+  onValue(ref(db, ROOT), (snap) => {
+    setSyncBadge(true);
+    const val = snap.val();
+    if (!val) return;
+    if (val.users) appData.users = val.users;
+    if (val.accounts) appData.accounts = val.accounts;
+    if (val.usedCodes) appData.usedCodes = val.usedCodes;
+    if (val.users?.[currentUser.uid]) currentUser = { ...currentUser, ...val.users[currentUser.uid] };
+    appData.friends = val.friends?.[currentUser.uid] || {};
+    appData.messages = val.messages || {};
+    appData.statuses = val.statuses || {};
+    appData.calls = val.calls?.[currentUser.uid] || {};
+    appData.announcements = val.announcements || {};
+    appData.events = val.events || {};
+    appData.communities = val.communities || {};
+    appData.banned = val.banned || {};
+    if (val.config) appData.config = { ...appData.config, ...val.config };
+
+    if (hasActiveDeviceSession && isCurrentUserBanned()) { forceLockByBan(); return; }
+    saveLocalFallback();
+    renderAll();
+  }, () => setSyncBadge(false));
+}
+
+function makeUid(raw) {
+  const clean = String(raw || "user").trim().toLowerCase().replace(/[^a-z0-9]/g, "_").replace(/_+/g, "_").replace(/^_|_$/g, "");
+  return "u_" + (clean || "user");
+}
+
+function isValidEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email || "").trim()); }
+
+function checkNotBanned(handle) {
+  if (!handle) return false;
+  const low = String(handle).trim().toLowerCase();
+  return Object.values(appData.banned || {}).some(b => String(b.handle || "").trim().toLowerCase() === low);
+}
+
+window.setAuthMode = function(mode) {
+  authMode = mode;
+  document.getElementById("authError").textContent = "";
+  document.getElementById("tabSignIn").classList.toggle("active", mode === "signin");
+  document.getElementById("tabSignUp").classList.toggle("active", mode === "signup");
+  document.getElementById("nameWrap").classList.toggle("hide", mode !== "signup");
+  document.getElementById("confirmWrap").classList.toggle("hide", mode !== "signup");
+  document.getElementById("authSubmitText").textContent = mode === "signup" ? "Criar conta" : "Entrar";
+};
+
+async function completeLoginSession({ uid, name, contact, forceNewCode = false }) {
+  if (checkNotBanned(contact) || checkNotBanned(name)) {
+    document.getElementById("authError").textContent = "Esta conta foi banida pela administração.";
+    return;
+  }
+  const savedUser = appData.users?.[uid];
+  let resolvedCode = savedUser?.code8 || (currentUser.uid === uid ? currentUser.code8 : "");
+  if (!/^\d{8}$/.test(String(resolvedCode || "")) || forceNewCode) resolvedCode = generateUnique8DigitCode();
+
+  let finalName = String(name || savedUser?.name || contact.split("@")[0] || "Usuario").trim();
+  if (isNameTaken(finalName, uid)) {
+    if (authMode === "signup") {
+      document.getElementById("authError").textContent = "Esse nome já está em uso por outra conta. Escolha outro.";
+      return;
+    }
+    const base = finalName.replace(/\s+/g, "_");
+    let idx = 1;
+    while (isNameTaken(`${base}_${idx}`, uid)) idx++;
+    finalName = `${base}_${idx}`;
+  }
+
+  hasActiveDeviceSession = true;
+  currentUser = {
+    ...currentUser,
+    uid,
+    code8: resolvedCode,
+    name: finalName,
+    contact: contact || currentUser.contact,
+    verified: savedUser?.verified ?? currentUser.verified,
+    badge: savedUser?.badge ?? currentUser.badge,
+    vip: savedUser?.vip ?? currentUser.vip,
+    creationDevice: savedUser?.creationDevice || currentUser.creationDevice || detectCreationDevice()
+  };
+
+  appData.users[uid] = currentUser;
+  appData.usedCodes[resolvedCode] = uid;
+  await fbSet(`users/${uid}`, currentUser);
+  await fbSet(`usedCodes/${resolvedCode}`, uid);
+  enterApp();
+}
+
+async function applyGoogleUser(gUser) {
+  if (!gUser) return;
+  const email = gUser.email || "";
+  const displayName = gUser.displayName || (email ? email.split("@")[0] : "Conta Google");
+  const uid = gUser.uid ? makeUid(gUser.uid) : makeUid(email || displayName);
+  await completeLoginSession({ uid, name: displayName, contact: email || displayName });
+}
+
+async function initGoogleAuthListeners() {
+  try {
+    const result = await getRedirectResult(auth);
+    if (result?.user) await applyGoogleUser(result.user);
+  } catch (err) {
+    if (err?.code) document.getElementById("authError").textContent = `Erro Google (${err.code}). Ative o provedor Google no Firebase Console.`;
+  }
+  onAuthStateChanged(auth, async (user) => {
+    if (user && !hasActiveDeviceSession) await applyGoogleUser(user);
+  });
+}
+
+window.togglePass = function() {
+  const inp = document.getElementById("loginPass");
+  const cInp = document.getElementById("loginPassConfirm");
+  const nextType = inp.type === "password" ? "text" : "password";
+  inp.type = nextType;
+  cInp.type = nextType;
+};
+
+window.submitAuth = async function() {
+  document.getElementById("authError").textContent = "";
+  const customName = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("loginId").value.trim().toLowerCase();
+  const pass = document.getElementById("loginPass").value;
+  const confirmPass = document.getElementById("loginPassConfirm").value;
+
+  if (!isValidEmail(email)) { document.getElementById("authError").textContent = "Digite um e-mail válido."; return; }
+  if (!pass || pass.length < 4) { document.getElementById("authError").textContent = "A senha deve ter pelo menos 4 caracteres."; return; }
+
+  const uid = makeUid(email);
+  const existingAcc = appData.accounts?.[uid];
+
+  if (authMode === "signup") {
+    const chosenName = customName || email.split("@")[0];
+    if (chosenName.length < 2) { document.getElementById("authError").textContent = "Digite um nome com pelo menos 2 caracteres."; return; }
+    if (isNameTaken(chosenName, uid)) { document.getElementById("authError").textContent = "Já existe alguém usando esse nome. Escolha um nome único."; return; }
+    if (pass !== confirmPass) { document.getElementById("authError").textContent = "As senhas não coincidem."; return; }
+    if (existingAcc) { document.getElementById("authError").textContent = "Este e-mail já tem conta. Mude para Entrar."; return; }
+
+    const code8 = generateUnique8DigitCode();
+    const accObj = { email, pass, name: chosenName, code8, createdAt: new Date().toISOString() };
+    appData.accounts[uid] = accObj;
+    await fbSet(`accounts/${uid}`, accObj);
+    await completeLoginSession({ uid, name: chosenName, contact: email, forceNewCode: true });
+    notify(`Conta criada! Seu número único é ${code8}`);
+    return;
+  }
+
+  if (existingAcc && existingAcc.pass !== pass) {
+    document.getElementById("authError").textContent = "Senha incorreta para este e-mail.";
+    return;
+  }
+  await completeLoginSession({ uid, name: existingAcc?.name || email.split("@")[0], contact: email });
+};
+
+window.loginGoogle = async function() {
+  try {
+    await signInWithRedirect(auth, googleProvider);
+  } catch (err) {
+    document.getElementById("authError").textContent = `Google Auth: ${err?.code || "erro"}`;
+  }
+};
+
+function enterApp() {
+  if (isCurrentUserBanned()) { forceLockByBan(); return; }
+  renderAll();
+  document.getElementById("auth").classList.add("hide");
+  document.getElementById("app").classList.remove("hide");
+  document.getElementById("bottom").classList.remove("hide");
+  window.go("chats");
+}
+
+function resolveFriendUid(friendObj, fallbackKey) {
+  if (friendObj?.uid) return String(friendObj.uid);
+  const clean = String(friendObj?.name || fallbackKey || "amigo").trim().toLowerCase().replace(/[^a-z0-9]/g, "_").replace(/_+/g, "_").replace(/^_|_$/g, "");
+  return "u_" + (clean || "amigo");
+}
+
+function chatRoomId(friendObj, fallbackKey) {
+  return [String(currentUser.uid), resolveFriendUid(friendObj, fallbackKey)].sort().join("__");
+}
+
+function formatMsgTime(ts) {
+  if (!ts) return "";
+  try { return new Date(ts).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); }
+  catch (_) { return ""; }
+}
+
+function renderFriends() {
+  const list = document.getElementById("friendChatList");
+  const empty = document.getElementById("chatsEmpty");
+  const entries = Object.entries(appData.friends || {});
+  empty.classList.toggle("hide", entries.length > 0);
+  list.innerHTML = "";
+
+  entries.forEach(([key, f]) => {
+    const fUid = resolveFriendUid(f, key);
+    const room = chatRoomId({ uid: fUid, name: f.name }, key);
+    const msgs = Object.values(appData.messages?.[room] || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+    const last = msgs.length ? msgs[msgs.length - 1] : null;
+    const isMine = last ? last.sender === currentUser.uid : true;
+    const subText = last ? `${isMine ? "Você: " : ""}${last.text}` : (f.code8 ? `ID: ${f.code8} • Toque para conversar` : "Toque para conversar");
+    const timeText = last ? formatMsgTime(last.ts) : "";
+    const initial = (f.name || "A").trim().charAt(0).toUpperCase() || "A";
+    const remoteUser = findUserRecord({ uid: fUid, code8: f.code8, name: f.name });
+    const badgeHtml = getVerifiedBadgeHtml(remoteUser);
+
+    const card = document.createElement("div");
+    card.className = "chat-card-item";
+    card.innerHTML = `
+      <div class="chat-avatar-wrap">
+        <span>${esc(initial)}</span>
+        <span class="chat-avatar-online"></span>
+      </div>
+      <div class="chat-card-body">
+        <div class="chat-card-name"><span>${esc(f.name)}</span>${badgeHtml}</div>
+        <div class="chat-card-sub">
+          <span class="tick-mark">✓✓</span>
+          <span>${esc(subText)}</span>
+        </div>
+      </div>
+      <div class="chat-card-right">
+        ${timeText ? `<span class="chat-card-time">${esc(timeText)}</span>` : ''}
+      </div>
+    `;
+    card.onclick = () => openChatScreen(key, f.name, f.code8, fUid);
+    list.appendChild(card);
+  });
+}
+
+function renderAdminNotice() {
+  const maint = Boolean(appData.config?.maintenance);
+  document.getElementById("maintenanceScreen").classList.toggle("hide", !maint);
+  if (maint) {
+    document.getElementById("maintTitle").textContent = `${appData.config?.appName || "amigoCoin"} em manutenção`;
+    document.getElementById("maintDesc").textContent = appData.config?.updateNotice || "O sistema está em manutenção pelo Painel ADM.";
+  }
+
+  const box = document.getElementById("adminNoticeBanner");
+  const annList = Object.values(appData.announcements || {}).filter(a => {
+    if (!a) return false;
+    if (a.target === "selected" && a.targetId) {
+      return currentUser.code8 === a.targetId || currentUser.uid === a.targetId;
+    }
+    return true;
+  });
+  if (!annList.length) { box.innerHTML = ""; return; }
+  const latest = annList[annList.length - 1];
+  box.innerHTML = `
+    <div class="ac-card glow" style="margin:0 0 8px">
+      <div class="ac-row">
+        <div class="ac-icon">📢</div>
+        <div class="ac-grow">
+          <div class="ac-title" style="font-size:13px">Aviso do Painel ADM</div>
+          <div class="ac-sub" style="color:#e9d5ff">${esc(latest.title)}${latest.body ? " — " + esc(latest.body) : ""}</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderEventsAndCommunities() {
+  const evBox = document.getElementById("eventsFeedList");
+  if (evBox) {
+    const evs = Object.values(appData.events || {}).reverse();
+    evBox.innerHTML = evs.map(e => `
+      <div class="ac-card glow">
+        <div class="ac-row">
+          <div class="ac-icon">📅</div>
+          <div class="ac-grow">
+            <div class="ac-title">${esc(e.title)}</div>
+            <div class="ac-sub" style="color:#d8b4fe">${esc(e.reward || "Evento oficial")}</div>
+          </div>
+          <span class="ver-badge gold">Evento</span>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  const cmBox = document.getElementById("adminCommunitiesList");
+  if (cmBox) {
+    const cms = Object.values(appData.communities || {}).reverse();
+    cmBox.innerHTML = cms.map(c => `
+      <div class="ac-card glow">
+        <div class="ac-row">
+          <div class="mini-avatar" style="border-radius:14px">👥</div>
+          <div class="ac-grow">
+            <div class="ac-title">${esc(c.name)} <span class="ver-badge">✓ Oficial</span></div>
+            <div class="ac-sub">${esc(c.rules || "Comunidade oficial")}</div>
+          </div>
+        </div>
+      </div>
+    `).join("");
+  }
+}
+
+window.openVerifiedModal = function() {
+  const users = Object.values(appData.users || {}).filter(u => u && (u.verified || u.badge));
+  const box = document.getElementById("verifiedUsersList");
+  box.innerHTML = users.length ? users.map(u => `
+    <div class="suggest-row">
+      <div class="mini-avatar">✓</div>
+      <div class="ac-grow">
+        <div class="ac-title"><span>${esc(u.name || "Usuário")}</span> ${getVerifiedBadgeHtml(u)}</div>
+        <div class="ac-sub">ID: ${esc(u.code8 || "—")}</div>
+      </div>
+      ${u.uid !== currentUser.uid ? `<button class="btn-add-sm" onclick="addFriend('${esc(u.name || "Amigo")}','${esc(u.code8 || "")}',this,'${esc(u.uid || "")}')">+ Adicionar</button>` : ""}
+    </div>
+  `).join("") : '<p class="ac-sub" style="text-align:center;padding:12px 0">Nenhuma conta verificada encontrada no momento.</p>';
+  document.getElementById("verifiedModal").classList.add("open");
+};
+
+function renderStatuses() {
+  const box = document.getElementById("statusFeedList");
+  const list = Object.values(appData.statuses || {}).reverse();
+  box.innerHTML = list.map(s => `
+    <div class="ac-card glow">
+      <div class="ac-row">
+        <div class="mini-avatar">♛</div>
+        <div class="ac-grow">
+          <div class="ac-title">${esc(s.author || "Meu status")}</div>
+          <div class="ac-sub" style="color:#d8b4fe">${esc(s.label || "Publicado agora")}</div>
+        </div>
+        <span class="ac-chev">›</span>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderCalls() {
+  const box = document.getElementById("callsHistoryList");
+  const list = Object.values(appData.calls || {}).reverse();
+  if (!list.length) {
+    box.innerHTML = '<p style="text-align:center;color:var(--muted);font-size:13px;padding:18px 0">Nenhuma ligação recente</p>';
+    return;
+  }
+  box.innerHTML = list.map(c => `
+    <div class="ac-card">
+      <div class="ac-row">
+        <div class="ac-icon">☎</div>
+        <div class="ac-grow">
+          <div class="ac-title">Ligação de ${esc(c.type)}</div>
+          <div class="ac-sub">${esc(c.time)}</div>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderProfileUI() {
+  const code8 = currentUser.code8 || "84920153";
+  document.getElementById("profileName").textContent = currentUser.name;
+  document.getElementById("profileVerBadge").innerHTML = getVerifiedBadgeHtml(currentUser);
+  document.getElementById("profileVipBadge").innerHTML = currentUser.vip ? `<span class="vip-tag">VIP</span>` : "";
+  document.getElementById("profilePhone").textContent = currentUser.contact;
+  document.getElementById("profileFriendCode").textContent = `ID: ${code8}`;
+  document.getElementById("qrBannerCode").textContent = `Seu código de 8 dígitos: ${code8}`;
+  document.getElementById("profileBio").textContent = currentUser.bio;
+  document.getElementById("qrUserName").textContent = currentUser.name;
+  document.getElementById("qrUserHandle").textContent = "@" + currentUser.name.toLowerCase().replace(/\s+/g, "_");
+  document.getElementById("qrFriendCode").textContent = `ID: ${code8}`;
+  document.getElementById("verifiedStatusText").textContent = (currentUser.verified || currentUser.badge)
+    ? `Verificado (${currentUser.badge || "Verificado"}) • Ver todos`
+    : "Ver contas verificadas";
+
+  const joinBtn = document.getElementById("joinCommBtn");
+  if (joinBtn) {
+    joinBtn.textContent = currentUser.joinedComm ? "Membro ✓" : "Entrar";
+    joinBtn.classList.toggle("added", Boolean(currentUser.joinedComm));
+  }
+}
+
+window.copyFriendCode = function() {
+  const code8 = currentUser.code8 || "84920153";
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(code8).catch(() => {});
+  notify(`Código ${code8} pronto para mandar ao seu amigo!`);
+};
+
+function renderChatMessages() {
+  if (!activeFriendKey) return;
+  const friendObj = appData.friends?.[activeFriendKey];
+  const room = chatRoomId(friendObj, activeFriendKey);
+  const msgs = Object.values(appData.messages?.[room] || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  const box = document.getElementById("chatMessagesBox");
+  box.innerHTML = msgs.length
+    ? msgs.map(m => {
+        const mine = m.sender === currentUser.uid;
+        return `<div class="msg-bubble ${mine ? "msg-mine" : "msg-other"}">${esc(m.text)}<span class="msg-time">${esc(formatMsgTime(m.ts))}</span></div>`;
+      }).join("")
+    : '<div class="chat-empty-note">Envie a primeira mensagem na conversa!</div>';
+  box.scrollTop = box.scrollHeight;
+}
+
+function renderAll() {
+  renderProfileUI();
+  renderAdminNotice();
+  renderFriends();
+  renderEventsAndCommunities();
+  renderStatuses();
+  renderCalls();
+  renderChatMessages();
+}
+
+window.go = function(id) {
+  if (id === "calls" && appData.config?.features?.calls === false) { notify("Ligações desativadas pelo Painel ADM."); return; }
+  if (id === "updates" && appData.config?.features?.statuses === false) { notify("Atualizações desativadas pelo Painel ADM."); return; }
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("on"));
+  const target = document.getElementById(id);
+  if (target) target.classList.add("on");
+  if (pageHistory[pageHistory.length - 1] !== id) pageHistory.push(id);
+
+  const showBack = !["chats", "updates", "communities", "calls", "profile"].includes(id);
+  document.getElementById("topBackBtn").classList.toggle("hide", !showBack);
+
+  document.querySelectorAll(".top-tab").forEach(t => t.classList.toggle("sel", t.dataset.p === id));
+
+  let bottomActive = "chats";
+  if (id === "communities") bottomActive = "communities";
+  else if (id === "updates") bottomActive = "updates";
+  else if (["profile", "privacy", "notifications", "appearance", "storage", "settings"].includes(id)) bottomActive = "profile";
+  document.querySelectorAll(".b-item").forEach(b => b.classList.toggle("sel", b.dataset.p === bottomActive));
+  window.scrollTo(0, 0);
+};
+
+window.goBack = function() {
+  if (pageHistory.length > 1) { pageHistory.pop(); window.go(pageHistory[pageHistory.length - 1]); }
+  else window.go("chats");
+};
+
+window.notify = function(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(window.tt);
+  window.tt = setTimeout(() => t.style.display = "none", 2600);
+};
+
+window.addFriend = async function(name, code8 = "", btn, uid = "") {
+  const cleanCode = /^\d{8}$/.test(String(code8).trim()) ? String(code8).trim() : generateUnique8DigitCode();
+  const resolvedUid = uid || makeUid(name + "_" + cleanCode);
+  const key = "f_" + cleanCode;
+  const obj = { uid: resolvedUid, name, code8: cleanCode, addedAt: new Date().toISOString() };
+  appData.friends[key] = obj;
+  await fbSet(`friends/${currentUser.uid}/${key}`, obj);
+  renderFriends();
+  if (btn) { btn.classList.add("added"); btn.textContent = "✓ Adicionado"; }
+  notify(`${name} (ID ${cleanCode}) adicionado!`);
+};
+
+window.searchFriend = function() {
+  const q = document.getElementById("friendQuery").value.trim();
+  if (!q) { notify("Digite o número de 8 caracteres ou nome."); return; }
+  const digits = q.replace(/\D/g, "");
+  const usersArr = Object.values(appData.users || {});
+  let found = null;
+  if (digits.length === 8) {
+    const u = usersArr.find(x => String(x?.code8 || "") === digits && x.uid !== currentUser.uid);
+    found = u ? { name: u.name, code8: digits, uid: u.uid, userObj: u } : { name: `Amigo ${digits}`, code8: digits, uid: "u_id_" + digits, userObj: null };
+  } else {
+    const u = usersArr.find(x => String(x?.name || "").trim().toLowerCase() === q.toLowerCase() && x.uid !== currentUser.uid);
+    if (u) found = { name: u.name, code8: u.code8 || generateUnique8DigitCode(), uid: u.uid, userObj: u };
+  }
+  if (!found) { notify("Nenhuma conta encontrada."); return; }
+
+  const badgeHtml = getVerifiedBadgeHtml(found.userObj);
+  document.getElementById("searchResults").innerHTML = `
+    <div class="sec-bar"><h3>Resultado da busca</h3></div>
+    <div class="suggest-row">
+      <div class="mini-avatar">👤</div>
+      <div class="ac-grow">
+        <div class="ac-title"><span>${esc(found.name)}</span> ${badgeHtml}</div>
+        <div class="ac-sub" style="color:#22c55e"><span class="status-dot"></span>ID: ${esc(found.code8)}</div>
+      </div>
+      <button class="btn-add-sm" id="dynAddBtn">+ Adicionar</button>
+    </div>
+  `;
+  document.getElementById("dynAddBtn").onclick = function() { window.addFriend(found.name, found.code8, this, found.uid); };
+};
+
+function openChatScreen(key, friendName, code8 = "", fUid = "") {
+  if (appData.config?.features?.chat === false) { notify("Chat desativado pelo Painel ADM."); return; }
+  activeFriendKey = key;
+  const remoteUser = findUserRecord({ uid: fUid, code8, name: friendName });
+  document.getElementById("chatPeerName").textContent = friendName || "Conversa";
+  document.getElementById("chatPeerVerifiedSlot").innerHTML = getVerifiedBadgeHtml(remoteUser);
+  document.getElementById("chatPeerAvatar").textContent = (friendName || "A").trim().charAt(0).toUpperCase() || "A";
+  document.getElementById("chatPeerSub").textContent = code8 ? `ID ${code8} • Online` : "amigoCoin • Online";
+  renderChatMessages();
+  document.getElementById("chatScreen").classList.add("open");
+  setTimeout(() => document.getElementById("chatMsgInput").focus(), 80);
+}
+
+window.closeChatScreen = function() {
+  document.getElementById("chatScreen").classList.remove("open");
+};
+
+window.sendChatMessage = async function() {
+  if (appData.config?.features?.chat === false) { notify("Chat desativado pelo Painel ADM."); return; }
+  const inp = document.getElementById("chatMsgInput");
+  const text = inp.value.trim();
+  if (!text) return;
+  if (!activeFriendKey) {
+    const firstKey = Object.keys(appData.friends || {})[0];
+    if (!firstKey) { notify("Adicione um amigo primeiro para mandar mensagem."); return; }
+    activeFriendKey = firstKey;
+  }
+  const friendObj = appData.friends?.[activeFriendKey];
+  const room = chatRoomId(friendObj, activeFriendKey);
+  const msgObj = { sender: currentUser.uid, senderName: currentUser.name, text, ts: Date.now() };
+  inp.value = "";
+  appData.messages[room] = appData.messages[room] || {};
+  appData.messages[room]["msg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)] = msgObj;
+  renderChatMessages();
+  renderFriends();
+  await fbPush(`messages/${room}`, msgObj);
+};
+
+window.toggleJoinComm = async function() {
+  currentUser.joinedComm = !currentUser.joinedComm;
+  await fbSet(`users/${currentUser.uid}/joinedComm`, currentUser.joinedComm);
+  renderProfileUI();
+  notify(currentUser.joinedComm ? "Você entrou na comunidade amigoCoin Oficial!" : "Você saiu da comunidade.");
+};
+
+window.addStatus = async function(inp) {
+  if (inp.files && inp.files[0]) {
+    await fbPush("statuses", { author: currentUser.name, label: `Mídia: ${inp.files[0].name} • Agora` });
+    renderStatuses();
+    notify("Atualização salva em microcoin!");
+  }
+};
+
+window.startCall = async function(type) {
+  await fbPush(`calls/${currentUser.uid}`, { type, time: "Agora mesmo" });
+  renderCalls();
+  notify(`Ligação de ${type} registrada!`);
+};
+
+window.changeAvatar = function(inp) {
+  if (inp.files && inp.files[0]) {
+    const img = document.getElementById("avatarImg");
+    img.src = URL.createObjectURL(inp.files[0]);
+    img.style.display = "block";
+    document.getElementById("avatarCrown").style.display = "none";
+    notify("Foto de perfil atualizada!");
+  }
+};
+
+window.openQrModal = function() { document.getElementById("qrModal").classList.add("open"); };
+
+window.openEditProfile = function() {
+  document.getElementById("editNameInput").value = currentUser.name;
+  document.getElementById("editBioInput").value = currentUser.bio;
+  document.getElementById("editProfileModal").classList.add("open");
+};
+
+window.saveProfile = async function() {
+  const n = document.getElementById("editNameInput").value.trim();
+  const b = document.getElementById("editBioInput").value.trim();
+  if (n) {
+    if (isNameTaken(n, currentUser.uid)) { notify("Esse nome já pertence a outro usuário!"); return; }
+    currentUser.name = n;
+  }
+  if (b) currentUser.bio = b;
+  appData.users[currentUser.uid] = currentUser;
+  await fbSet(`users/${currentUser.uid}`, currentUser);
+  renderProfileUI();
+  document.getElementById("editProfileModal").classList.remove("open");
+  notify("Perfil salvo em microcoin!");
+};
+
+window.logout = async function() {
+  hasActiveDeviceSession = false;
+  localStorage.removeItem(SESSION_KEY);
+  try { await signOut(auth); } catch (_) {}
+  document.getElementById("chatScreen").classList.remove("open");
+  document.getElementById("app").classList.add("hide");
+  document.getElementById("bottom").classList.add("hide");
+  document.getElementById("auth").classList.remove("hide");
+};
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+loadLocalFallback();
+renderAll();
+subscribeMicrocoin();
+if (hasActiveDeviceSession) enterApp();
+initGoogleAuthListeners();
+</script>
+</body>
+</html>
