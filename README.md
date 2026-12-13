@@ -1,0 +1,2 @@
+# AmigoCoin
+App de chat
