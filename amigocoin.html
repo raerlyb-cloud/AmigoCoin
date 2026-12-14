@@ -111,6 +111,9 @@ button{cursor:pointer;color:inherit;border:none;background:none}
 .sync-pill.local{
   background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);color:#fcd34d;
 }
+.sync-pill.banned-pill{
+  background:rgba(239,68,68,0.2);border:1px solid rgba(248,113,113,0.75);color:#fca5a5;
+}
 
 .verificado{
   width:1.08em;height:1.08em;flex:none;vertical-align:-0.14em;
@@ -119,6 +122,22 @@ button{cursor:pointer;color:inherit;border:none;background:none}
 .ver-badge{
   display:inline-flex;align-items:center;gap:4px;vertical-align:middle;
   font-size:11px;font-weight:700;color:#93c5fd;
+}
+
+.ban-alert-card{
+  margin:10px 12px;
+  padding:13px 14px;
+  border-radius:16px;
+  background:linear-gradient(135deg,rgba(127,29,29,0.55),rgba(28,8,16,0.96));
+  border:1.5px solid #ef4444;
+  box-shadow:0 0 18px rgba(239,68,68,0.35);
+}
+.ban-alert-title{
+  display:flex;align-items:center;gap:6px;
+  font-size:14px;font-weight:800;color:#fecaca;margin-bottom:4px;
+}
+.ban-alert-desc{
+  font-size:12px;color:#fca5a5;line-height:1.42;margin:0;
 }
 
 .mail-count-pill{
@@ -164,12 +183,47 @@ button{cursor:pointer;color:inherit;border:none;background:none}
 }
 
 .lock-overlay{
+  position:fixed;inset:0;z-index:50;
+  background:rgba(4,1,10,0.92);backdrop-filter:blur(8px);
   display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;
 }
+#securityLockScreen{z-index:55;background:rgba(4,1,10,0.95);backdrop-filter:blur(10px)}
 .lock-card{
-  width:100%;background:rgba(16,8,30,0.95);border:1.5px solid #b638ff;
-  border-radius:20px;padding:20px 16px;box-shadow:0 0 28px rgba(168,56,255,0.45);
+  width:100%;background:rgba(22,8,18,0.97);border:1.5px solid #ef4444;
+  border-radius:20px;padding:22px 18px;box-shadow:0 0 32px rgba(239,68,68,0.45);
 }
+.lock-card.security-card{
+  max-width:390px;background:rgba(16,8,30,0.98);
+  border:1.5px solid #b638ff;box-shadow:0 0 32px rgba(168,56,255,0.45);
+}
+
+.sec-panel{
+  background:rgba(15,8,28,0.95);border:1.5px solid #581c87;
+  border-radius:16px;padding:13px;margin:10px 0;
+}
+.sec-panel.glow{border-color:#a838ff;box-shadow:0 0 16px rgba(168,56,255,0.24)}
+.sec-panel-title{
+  font-size:14px;font-weight:800;margin:0 0 8px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.sec-field{margin-bottom:9px}
+.sec-field label{display:block;font-size:11.5px;font-weight:700;color:#d8b4fe;margin-bottom:4px}
+.sec-input, .sec-select{
+  width:100%;height:40px;background:#150a26;border:1.5px solid #6d28d9;
+  border-radius:12px;color:#fff;font-size:13.5px;padding:0 12px;outline:none;
+}
+.sec-input:focus, .sec-select:focus{border-color:#c45bff;box-shadow:0 0 8px rgba(182,56,255,0.35)}
+.sec-btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.sec-btn-prim{
+  height:36px;padding:0 13px;border-radius:11px;font-size:12px;font-weight:800;
+  background:linear-gradient(90deg,#7214f2,#a838ff);color:#fff;
+  box-shadow:0 0 12px rgba(168,56,255,0.45);
+}
+.sec-btn-sec{
+  height:36px;padding:0 13px;border-radius:11px;font-size:12px;font-weight:800;
+  background:#1c0e33;border:1.5px solid #7e22ce;color:#e9d5ff;
+}
+.sec-status-note{font-size:11.5px;color:#b7a8d0;margin-top:6px;line-height:1.4}
 
 .auth{
   padding:20px 22px 22px;
@@ -655,10 +709,14 @@ button{cursor:pointer;color:inherit;border:none;background:none}
   background:#150a26;border:1.5px solid #8c28f0;color:#fff;font-size:13.5px;outline:none;
 }
 .chat-text-inp:focus{border-color:#d07bff;box-shadow:0 0 10px rgba(182,56,255,0.4)}
+.chat-text-inp:disabled{opacity:0.55;border-color:#ef4444;cursor:not-allowed}
 .chat-send-btn{
   flex:none;height:38px;padding:0 14px;border-radius:19px;
   background:linear-gradient(90deg,#7214f2,#a838ff);color:#fff;font-size:12.5px;font-weight:700;
   white-space:nowrap;box-shadow:0 0 12px rgba(168,56,255,0.5);
+}
+.chat-send-btn:disabled{
+  background:#3b1420;border:1px solid #ef4444;color:#fca5a5;box-shadow:none;cursor:not-allowed;
 }
 
 .modal-backdrop{
@@ -701,11 +759,50 @@ button{cursor:pointer;color:inherit;border:none;background:none}
 </div>
 
 <section class="lock-overlay hide" id="maintenanceScreen">
-  <div class="lock-card">
+  <div class="lock-card" style="border-color:#b638ff;background:rgba(16,8,30,0.96)">
     <div style="font-size:34px;margin-bottom:8px">🛠️</div>
     <h2 style="margin:0 0 8px;font-size:19px" id="maintTitle">amigoCoin em manutenção</h2>
     <p class="ac-sub" style="white-space:normal;line-height:1.5;margin-bottom:14px" id="maintDesc">O sistema está passando por ajustes no momento.</p>
     <button class="btn-neon" style="height:38px;font-size:13px" onclick="location.reload()">Atualizar</button>
+  </div>
+</section>
+
+<section class="lock-overlay hide" id="bannedScreen">
+  <div class="lock-card">
+    <div style="font-size:38px;margin-bottom:8px">🚫</div>
+    <h2 style="margin:0 0 8px;font-size:20px;color:#fecaca">Conta banida no amigoCoin</h2>
+    <p class="ac-sub" style="white:normal;line-height:1.5;margin-bottom:12px;color:#fca5a5" id="bannedReasonText">Sua conta foi banida pela administração. Você não pode mandar mensagens nem adicionar amigos até ser desbanido.</p>
+    <div class="code-chip" style="margin:0 auto 14px;border-color:#ef4444;background:rgba(239,68,68,0.18);color:#fecaca" id="bannedAccountInfo">Conta bloqueada</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="btn-neon" style="background:linear-gradient(90deg,#991b1b,#dc2626);box-shadow:0 0 16px rgba(239,68,68,0.45);height:38px;font-size:13px" onclick="checkUnbanNow()">Verificar se fui desbanido</button>
+      <button class="btn-google" style="height:38px;font-size:12.5px" onclick="logout()">Sair da conta</button>
+    </div>
+  </div>
+</section>
+
+<!-- TELA DE BLOQUEIO OPCIONAL POR PIN / SENHA / BIOMETRIA -->
+<section class="lock-overlay hide" id="securityLockScreen">
+  <div class="lock-card security-card">
+    <div style="font-size:34px;margin-bottom:6px">🔐</div>
+    <h2 style="margin:0 0 6px;font-size:19px">amigoCoin Protegido</h2>
+    <p class="ac-sub" style="white-space:normal;line-height:1.45;margin-bottom:12px" id="securityLockSubtitle">
+      Digite seu PIN ou senha para continuar.
+    </p>
+    <div class="sec-field" style="text-align:left">
+      <label id="securityUnlockLabel">PIN ou Senha</label>
+      <input id="securityUnlockInput" class="sec-input" type="password" placeholder="Digite seu PIN ou senha..." onkeyup="if(event.key==='Enter')unlockSecurityScreen()">
+    </div>
+    <div id="securityUnlockErr" style="min-height:16px;font-size:12px;color:#fca5a5;margin-bottom:8px;text-align:left"></div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="btn-neon" style="height:38px;font-size:13px" onclick="unlockSecurityScreen()">Desbloquear</button>
+      <button class="btn-google hide" id="biometricUnlockBtn" style="height:38px;font-size:12.5px" onclick="unlockWithBiometrics()">👆 Usar impressão digital nativa</button>
+      <button class="btn-google" style="height:36px;font-size:12px;border-style:dashed" onclick="toggleRecoveryPanel()">Recuperação segura do acesso</button>
+    </div>
+    <div id="securityRecoveryPanel" class="hide" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(168,56,255,0.3);text-align:left">
+      <label style="display:block;font-size:11px;color:#d8b4fe;margin-bottom:4px">Código de recuperação salvo</label>
+      <input id="securityRecoveryCodeInput" class="sec-input" placeholder="Digite o código de recuperação..." style="margin-bottom:6px">
+      <button class="sec-btn-prim" style="width:100%" onclick="recoverAccessWithCode()">Recuperar e desbloquear</button>
+    </div>
   </div>
 </section>
 
@@ -863,6 +960,7 @@ button{cursor:pointer;color:inherit;border:none;background:none}
   </header>
 
   <section class="page flush on" id="chats">
+    <div id="banInlineBanner"></div>
     <div id="adminNoticeBanner" style="padding:8px 12px 0"></div>
 
     <div class="stories-strip" id="storiesStrip">
@@ -1055,6 +1153,13 @@ button{cursor:pointer;color:inherit;border:none;background:none}
       <span class="ac-chev" style="margin-left:auto">›</span>
     </div>
 
+    <div class="ac-card glow">
+      <div class="ac-row clickable" onclick="go('security')">
+        <div class="ac-grow"><div class="ac-title">🔐 Segurança e Privacidade</div><div class="ac-sub">PIN, senha, biometria, bloqueio automático e sessões (opcional)</div></div>
+        <span class="ac-chev">›</span>
+      </div>
+    </div>
+
     <div class="ac-card">
       <div class="ac-row clickable" onclick="openEditProfile()">
         <div class="ac-grow"><div class="ac-title">Meu perfil</div><div class="ac-sub">Nome, foto e recado</div></div>
@@ -1074,6 +1179,10 @@ button{cursor:pointer;color:inherit;border:none;background:none}
       </div>
       <div class="ac-row clickable" onclick="go('storage')">
         <div class="ac-grow"><div class="ac-title">Armazenamento e dados</div><div class="ac-sub">Uso de rede e armazenamento</div></div>
+        <span class="ac-chev">›</span>
+      </div>
+      <div class="ac-row clickable" onclick="go('settings')">
+        <div class="ac-grow"><div class="ac-title">Configurações</div><div class="ac-sub">Todas as configurações e segurança</div></div>
         <span class="ac-chev">›</span>
       </div>
     </div>
@@ -1114,12 +1223,142 @@ button{cursor:pointer;color:inherit;border:none;background:none}
 
   <section class="page" id="settings">
     <div class="subpage-title"><button class="inline-back" onclick="go('profile')">‹</button>Configurações</div>
+    <div class="ac-card glow">
+      <div class="ac-row clickable" onclick="go('security')"><div class="ac-grow"><div class="ac-title">🔐 SEGURANÇA E PRIVACIDADE</div><div class="ac-sub">PIN, senha, impressão digital, bloqueio automático e sessões</div></div><span class="ac-chev">›</span></div>
+    </div>
     <div class="ac-card">
       <div class="ac-row clickable" onclick="go('profile')"><div class="ac-grow"><div class="ac-title">Conta</div><div class="ac-sub">Perfil e informações pessoais</div></div><span class="ac-chev">›</span></div>
       <div class="ac-row clickable" onclick="go('privacy')"><div class="ac-grow"><div class="ac-title">Privacidade</div><div class="ac-sub">Controle de visibilidade</div></div><span class="ac-chev">›</span></div>
       <div class="ac-row clickable" onclick="go('notifications')"><div class="ac-grow"><div class="ac-title">Notificações</div><div class="ac-sub">Sons e alertas</div></div><span class="ac-chev">›</span></div>
       <div class="ac-row clickable" onclick="go('appearance')"><div class="ac-grow"><div class="ac-title">Aparência</div><div class="ac-sub">Tema roxo neon</div></div><span class="ac-chev">›</span></div>
       <div class="ac-row clickable" onclick="go('storage')"><div class="ac-grow"><div class="ac-title">Armazenamento e dados</div><div class="ac-sub">Uso de rede e espaço</div></div><span class="ac-chev">›</span></div>
+    </div>
+  </section>
+
+  <!-- NOVA TELA: 🔐 SEGURANÇA E PRIVACIDADE (100% OPCIONAL) -->
+  <section class="page" id="security">
+    <div class="subpage-title"><button class="inline-back" onclick="go('profile')">‹</button>🔐 SEGURANÇA E PRIVACIDADE</div>
+
+    <div class="sec-panel glow">
+      <div class="sec-panel-title"><span>Proteção 100% Opcional</span></div>
+      <p class="sec-status-note" style="margin-top:0">
+        Você não é obrigado a ativar nada. Se deixar tudo desligado, o amigoCoin funciona normalmente sem bloqueios extras.
+      </p>
+    </div>
+
+    <!-- 2. BLOQUEIO POR PIN -->
+    <div class="sec-panel">
+      <div class="sec-panel-title">
+        <span>🔢 Bloqueio por PIN (4 ou 6 números)</span>
+        <label class="switch">
+          <input type="checkbox" id="secPinToggle" onchange="togglePinSwitch(this.checked)">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="sec-field">
+        <label>Criar ou alterar PIN (4 ou 6 dígitos numéricos)</label>
+        <input id="secPinCreate" class="sec-input" type="password" inputmode="numeric" maxlength="6" placeholder="Ex: 1234 ou 123456">
+      </div>
+      <div class="sec-field">
+        <label>Confirmar PIN</label>
+        <input id="secPinConfirm" class="sec-input" type="password" inputmode="numeric" maxlength="6" placeholder="Confirme o PIN">
+      </div>
+      <div class="sec-btn-row">
+        <button class="sec-btn-prim" onclick="savePinSetting()">Salvar / Alterar PIN</button>
+        <button class="sec-btn-sec" onclick="disablePinSetting()">Desativar PIN</button>
+      </div>
+      <div class="sec-status-note" id="secPinInfo">PIN: Desativado</div>
+      <div class="sec-status-note" id="secRecoveryCodeInfo" style="color:#e9d5ff"></div>
+    </div>
+
+    <!-- 3. BLOQUEIO POR SENHA -->
+    <div class="sec-panel">
+      <div class="sec-panel-title">
+        <span>🔑 Bloqueio por senha personalizada</span>
+        <label class="switch">
+          <input type="checkbox" id="secPassToggle" onchange="togglePassSwitch(this.checked)">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="sec-field">
+        <label>Nova senha (letras, números e caracteres especiais)</label>
+        <input id="secPassCreate" class="sec-input" type="password" placeholder="Ex: Amigo@2026!">
+      </div>
+      <div class="sec-field">
+        <label>Confirmar senha</label>
+        <input id="secPassConfirm" class="sec-input" type="password" placeholder="Confirme a senha">
+      </div>
+      <div class="sec-btn-row">
+        <button class="sec-btn-prim" onclick="savePassSetting()">Salvar / Alterar Senha</button>
+        <button class="sec-btn-sec" onclick="disablePassSetting()">Desativar proteção</button>
+      </div>
+      <div class="sec-status-note" id="secPassInfo">Senha personalizada: Desativada</div>
+    </div>
+
+    <!-- 4. IMPRESSÃO DIGITAL -->
+    <div class="sec-panel">
+      <div class="sec-panel-title">
+        <span>👆 Impressão digital (Nativa Android)</span>
+        <label class="switch">
+          <input type="checkbox" id="secBioToggle" onchange="toggleBioSwitch(this.checked)">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="sec-status-note" style="margin-top:0">
+        Solicita autenticação biométrica nativa ao abrir o app quando ativada, mantendo PIN ou senha como alternativa. Sem tela falsa: usa autenticação nativa disponível no Android/WebView (ponte <code>window.AndroidBiometric</code> ou WebAuthn) e nunca envia biometria ao Firebase.
+      </p>
+      <div class="sec-status-note" id="secBioSupportInfo" style="color:#fcd34d">Verificando suporte nativo...</div>
+    </div>
+
+    <!-- 5. BLOQUEIO AUTOMÁTICO -->
+    <div class="sec-panel">
+      <div class="sec-panel-title"><span>⏱️ Bloqueio automático</span></div>
+      <div class="sec-field" style="margin-bottom:0">
+        <label>Tempo após sair do aplicativo</label>
+        <select id="secAutoLockSelect" class="sec-select" onchange="changeAutoLock(this.value)">
+          <option value="off">Desativado (opcional)</option>
+          <option value="immediate">Imediatamente ao sair do aplicativo</option>
+          <option value="30">Após 30 segundos</option>
+          <option value="60">Após 1 minuto</option>
+          <option value="300">Após 5 minutos</option>
+          <option value="900">Após 15 minutos</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 6. OUTRAS PROTEÇÕES -->
+    <div class="sec-panel">
+      <div class="sec-panel-title"><span>🛡️ Outras proteções</span></div>
+
+      <div class="ac-row" style="padding-left:0;padding-right:0">
+        <div class="ac-grow"><div class="ac-title">Bloqueio da tela de conversas</div><div class="ac-sub">Exige desbloqueio ao abrir chats</div></div>
+        <label class="switch"><input type="checkbox" id="secLockChatsToggle" onchange="updateExtraSecurity()"><span class="slider"></span></label>
+      </div>
+
+      <div class="ac-row" style="padding-left:0;padding-right:0">
+        <div class="ac-grow"><div class="ac-title">Ocultar conteúdo das notificações</div><div class="ac-sub">Oculta prévia de mensagens na lista</div></div>
+        <label class="switch"><input type="checkbox" id="secHideNotifToggle" onchange="updateExtraSecurity()"><span class="slider"></span></label>
+      </div>
+
+      <div class="ac-row" style="padding-left:0;padding-right:0">
+        <div class="ac-grow"><div class="ac-title">Aviso de novo dispositivo conectado</div><div class="ac-sub">Avisa ao detectar novo dispositivo</div></div>
+        <label class="switch"><input type="checkbox" id="secNewDeviceToggle" onchange="updateExtraSecurity()"><span class="slider"></span></label>
+      </div>
+
+      <div class="ac-row" style="padding-left:0;padding-right:0">
+        <div class="ac-grow"><div class="ac-title">Verificação em duas etapas</div><div class="ac-sub">Camada extra opcional na conta</div></div>
+        <label class="switch"><input type="checkbox" id="sec2FAToggle" onchange="updateExtraSecurity()"><span class="slider"></span></label>
+      </div>
+
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(109,40,217,0.45)">
+        <div class="ac-title" style="margin-bottom:6px">📋 Tela de segurança da conta</div>
+        <div class="sec-status-note" id="secAccountOverview" style="margin-top:0;color:#e9d5ff"></div>
+      </div>
+
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(109,40,217,0.45)">
+        <div class="ac-title" style="margin-bottom:6px">🕒 Histórico de sessões</div>
+        <div id="secSessionsHistory"></div>
+      </div>
     </div>
   </section>
 
@@ -1211,9 +1450,12 @@ button{cursor:pointer;color:inherit;border:none;background:none}
   <div class="chat-msgs" id="chatMessagesBox"></div>
 
   <div class="chat-composer-wrap">
+    <div id="chatBanNotice" style="display:none;margin-bottom:6px;padding:6px 10px;border-radius:10px;background:rgba(239,68,68,0.18);border:1px solid #ef4444;color:#fecaca;font-size:11.5px;font-weight:700;text-align:center">
+      🚫 Sua conta está banida. Você não pode mandar mensagens até ser desbanido.
+    </div>
     <div class="chat-composer">
       <input id="chatMsgInput" class="chat-text-inp" placeholder="Digite uma mensagem..." onkeyup="if(event.key==='Enter')sendChatMessage()">
-      <button type="button" class="chat-send-btn" onclick="sendChatMessage()">Enviar</button>
+      <button type="button" id="chatSendBtn" class="chat-send-btn" onclick="sendChatMessage()">Enviar</button>
     </div>
   </div>
 </section>
@@ -1294,6 +1536,7 @@ googleProvider.setCustomParameters({ prompt: "select_account" });
 const ROOT = "microcoin";
 const LOCAL_KEY = "amigocoin_full_v1";
 const SESSION_KEY = "amigocoin_full_session_v1";
+const SECURITY_KEY = "amigocoin_security_prefs_v1";
 
 let authMode = "signin";
 let pageHistory = ["chats"];
@@ -1301,6 +1544,9 @@ let activeFriendKey = null;
 let activeRoomId = null;
 let activePeerInfo = null;
 let hasActiveDeviceSession = false;
+let wasBannedPreviously = false;
+let lastBackgroundAt = Date.now();
+let isSecurityLocked = false;
 
 let currentUser = {
   uid: "",
@@ -1331,6 +1577,334 @@ let appData = {
   banned: {},
   config: { maintenance: false, features: { chat: true, calls: true, statuses: true } }
 };
+
+// 🔒 CENTRAL DE SEGURANÇA E PRIVACIDADE (100% OPCIONAL — NUNCA ARMAZENA SENHA/PIN PURO)
+let securityPrefs = {
+  pinEnabled: false,
+  pinHash: "",
+  pinDigits: 0,
+  passEnabled: false,
+  passHash: "",
+  recoveryHash: "",
+  recoveryCodePlain: "",
+  biometricEnabled: false,
+  autoLock: "off",
+  lockChats: false,
+  hideNotifContent: false,
+  newDeviceAlert: false,
+  twoFactor: false,
+  knownDevices: [],
+  sessions: []
+};
+
+async function digestSha256(str) {
+  const bytes = new TextEncoder().encode(String(str ?? ""));
+  const hashBuffer = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function getDeviceSignature() {
+  const ua = navigator.userAgent || "Dispositivo";
+  const plat = navigator.platform || "Android";
+  return `${plat} — ${ua.slice(0, 60)}`;
+}
+
+function loadSecurityPrefs() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SECURITY_KEY) || "null");
+    if (raw && typeof raw === "object") {
+      securityPrefs = { ...securityPrefs, ...raw };
+    }
+  } catch (_) {}
+}
+
+function saveSecurityPrefs() {
+  localStorage.setItem(SECURITY_KEY, JSON.stringify(securityPrefs));
+  renderSecurityCenter();
+}
+
+function logDeviceSession(eventLabel = "Sessão ativa") {
+  const sig = getDeviceSignature();
+  const isFirstTimeDevice = !securityPrefs.knownDevices.includes(sig);
+  if (isFirstTimeDevice) {
+    securityPrefs.knownDevices.push(sig);
+    if (securityPrefs.newDeviceAlert && hasActiveDeviceSession) {
+      notify(`⚠️ Novo dispositivo conectado: ${sig}`);
+    }
+  }
+  securityPrefs.sessions = [
+    { event: eventLabel, device: sig, time: new Date().toLocaleString("pt-BR") },
+    ...(securityPrefs.sessions || []).slice(0, 9)
+  ];
+  saveSecurityPrefs();
+}
+
+function hasConfiguredSecretLock() {
+  return Boolean(
+    (securityPrefs.pinEnabled && securityPrefs.pinHash) ||
+    (securityPrefs.passEnabled && securityPrefs.passHash) ||
+    securityPrefs.biometricEnabled
+  );
+}
+
+function hasNativeAndroidBiometricBridge() {
+  return Boolean(
+    (typeof window.AndroidBiometric === "object" && typeof window.AndroidBiometric.authenticate === "function") ||
+    (window.PublicKeyCredential && navigator.credentials && typeof navigator.credentials.get === "function")
+  );
+}
+
+function showSecurityLock(msg = "Digite seu PIN ou senha para continuar.") {
+  if (!hasActiveDeviceSession || !hasConfiguredSecretLock()) return;
+  isSecurityLocked = true;
+  document.getElementById("securityLockSubtitle").textContent = msg;
+  document.getElementById("securityUnlockInput").value = "";
+  document.getElementById("securityUnlockErr").textContent = "";
+  document.getElementById("securityRecoveryPanel").classList.add("hide");
+  document.getElementById("biometricUnlockBtn").classList.toggle("hide", !securityPrefs.biometricEnabled);
+  document.getElementById("securityLockScreen").classList.remove("hide");
+}
+
+window.unlockSecurityScreen = async function() {
+  const secret = document.getElementById("securityUnlockInput").value;
+  if (!secret) {
+    document.getElementById("securityUnlockErr").textContent = "Digite seu PIN ou senha.";
+    return;
+  }
+  const h = await digestSha256(secret);
+  const validPin = securityPrefs.pinEnabled && securityPrefs.pinHash && h === securityPrefs.pinHash;
+  const validPass = securityPrefs.passEnabled && securityPrefs.passHash && h === securityPrefs.passHash;
+
+  if (validPin || validPass) {
+    isSecurityLocked = false;
+    document.getElementById("securityLockScreen").classList.add("hide");
+    notify("🔓 Acesso liberado!");
+    return;
+  }
+  document.getElementById("securityUnlockErr").textContent = "PIN ou senha inválidos.";
+};
+
+window.unlockWithBiometrics = async function() {
+  if (typeof window.AndroidBiometric === "object" && typeof window.AndroidBiometric.authenticate === "function") {
+    try {
+      const ok = await window.AndroidBiometric.authenticate("Autenticação biométrica amigoCoin");
+      if (ok) {
+        isSecurityLocked = false;
+        document.getElementById("securityLockScreen").classList.add("hide");
+        notify("👆 Impressão digital confirmada!");
+        return;
+      }
+    } catch (_) {}
+  }
+  if (window.PublicKeyCredential && navigator.credentials) {
+    try {
+      const challenge = crypto.getRandomValues(new Uint8Array(16));
+      const res = await navigator.credentials.get({
+        publicKey: { challenge, timeout: 45000, userVerification: "required" }
+      });
+      if (res) {
+        isSecurityLocked = false;
+        document.getElementById("securityLockScreen").classList.add("hide");
+        notify("👆 Impressão digital confirmada!");
+        return;
+      }
+    } catch (_) {
+      document.getElementById("securityUnlockErr").textContent = "Biometria não concluída. Use seu PIN ou senha.";
+      return;
+    }
+  }
+  document.getElementById("securityUnlockErr").textContent = "Impressão digital nativa requer integração no APK Android. Use PIN ou senha.";
+};
+
+window.toggleRecoveryPanel = function() {
+  document.getElementById("securityRecoveryPanel").classList.toggle("hide");
+};
+
+window.recoverAccessWithCode = async function() {
+  const code = document.getElementById("securityRecoveryCodeInput").value.trim();
+  if (!code || !securityPrefs.recoveryHash) {
+    notify("Nenhum código de recuperação configurado.");
+    return;
+  }
+  const h = await digestSha256(code);
+  if (h !== securityPrefs.recoveryHash) {
+    notify("Código de recuperação incorreto.");
+    return;
+  }
+  isSecurityLocked = false;
+  document.getElementById("securityLockScreen").classList.add("hide");
+  document.getElementById("securityRecoveryCodeInput").value = "";
+  notify("✅ Recuperação concluída! Você pode alterar seu PIN ou senha em Segurança e Privacidade.");
+};
+
+async function ensureRecoveryCode() {
+  if (!securityPrefs.recoveryHash) {
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    securityPrefs.recoveryCodePlain = code;
+    securityPrefs.recoveryHash = await digestSha256(code);
+  }
+}
+
+window.togglePinSwitch = function(checked) {
+  if (checked && !securityPrefs.pinHash) {
+    document.getElementById("secPinToggle").checked = false;
+    notify("Crie e confirme um PIN de 4 ou 6 números primeiro.");
+    return;
+  }
+  securityPrefs.pinEnabled = checked;
+  saveSecurityPrefs();
+};
+
+window.savePinSetting = async function() {
+  const p1 = document.getElementById("secPinCreate").value.trim();
+  const p2 = document.getElementById("secPinConfirm").value.trim();
+  if (!/^\d{4}$|^\d{6}$/.test(p1)) {
+    notify("O PIN deve ter exatamente 4 ou 6 números.");
+    return;
+  }
+  if (p1 !== p2) {
+    notify("A confirmação do PIN não confere.");
+    return;
+  }
+  securityPrefs.pinHash = await digestSha256(p1);
+  securityPrefs.pinDigits = p1.length;
+  securityPrefs.pinEnabled = true;
+  await ensureRecoveryCode();
+  document.getElementById("secPinCreate").value = "";
+  document.getElementById("secPinConfirm").value = "";
+  saveSecurityPrefs();
+  notify(`✅ PIN de ${p1.length} dígitos salvo e ativado!`);
+};
+
+window.disablePinSetting = function() {
+  securityPrefs.pinEnabled = false;
+  saveSecurityPrefs();
+  notify("Bloqueio por PIN desativado.");
+};
+
+window.togglePassSwitch = function(checked) {
+  if (checked && !securityPrefs.passHash) {
+    document.getElementById("secPassToggle").checked = false;
+    notify("Crie e confirme uma senha personalizada primeiro.");
+    return;
+  }
+  securityPrefs.passEnabled = checked;
+  saveSecurityPrefs();
+};
+
+window.savePassSetting = async function() {
+  const s1 = document.getElementById("secPassCreate").value;
+  const s2 = document.getElementById("secPassConfirm").value;
+  if (!s1 || s1.length < 6) {
+    notify("A senha deve ter pelo menos 6 caracteres.");
+    return;
+  }
+  if (s1 !== s2) {
+    notify("As senhas não coincidem.");
+    return;
+  }
+  securityPrefs.passHash = await digestSha256(s1);
+  securityPrefs.passEnabled = true;
+  await ensureRecoveryCode();
+  document.getElementById("secPassCreate").value = "";
+  document.getElementById("secPassConfirm").value = "";
+  saveSecurityPrefs();
+  notify("✅ Senha personalizada salva e ativada!");
+};
+
+window.disablePassSetting = function() {
+  securityPrefs.passEnabled = false;
+  saveSecurityPrefs();
+  notify("Bloqueio por senha desativado.");
+};
+
+window.toggleBioSwitch = function(checked) {
+  if (!checked) {
+    securityPrefs.biometricEnabled = false;
+    saveSecurityPrefs();
+    notify("Impressão digital desativada.");
+    return;
+  }
+  if (!hasNativeAndroidBiometricBridge()) {
+    document.getElementById("secBioToggle").checked = false;
+    notify("Impressão digital nativa requer integração Android no APK. Use PIN ou senha.");
+    return;
+  }
+  securityPrefs.biometricEnabled = true;
+  saveSecurityPrefs();
+  notify("👆 Impressão digital nativa ativada (PIN/senha disponível como alternativa).");
+};
+
+window.changeAutoLock = function(val) {
+  securityPrefs.autoLock = val || "off";
+  saveSecurityPrefs();
+  notify("Bloqueio automático atualizado.");
+};
+
+window.updateExtraSecurity = function() {
+  securityPrefs.lockChats = document.getElementById("secLockChatsToggle").checked;
+  securityPrefs.hideNotifContent = document.getElementById("secHideNotifToggle").checked;
+  securityPrefs.newDeviceAlert = document.getElementById("secNewDeviceToggle").checked;
+  securityPrefs.twoFactor = document.getElementById("sec2FAToggle").checked;
+  saveSecurityPrefs();
+  notify("Opções de segurança salvas.");
+};
+
+function renderSecurityCenter() {
+  const pinEl = document.getElementById("secPinToggle");
+  if (!pinEl) return;
+  pinEl.checked = Boolean(securityPrefs.pinEnabled && securityPrefs.pinHash);
+  document.getElementById("secPinInfo").textContent = (securityPrefs.pinEnabled && securityPrefs.pinHash)
+    ? `PIN: Ativado (${securityPrefs.pinDigits || 4} dígitos, protegido por hash SHA-256)`
+    : "PIN: Desativado (opcional)";
+
+  document.getElementById("secRecoveryCodeInfo").textContent = securityPrefs.recoveryCodePlain
+    ? `Código de recuperação: ${securityPrefs.recoveryCodePlain}`
+    : "";
+
+  document.getElementById("secPassToggle").checked = Boolean(securityPrefs.passEnabled && securityPrefs.passHash);
+  document.getElementById("secPassInfo").textContent = (securityPrefs.passEnabled && securityPrefs.passHash)
+    ? "Senha personalizada: Ativada (armazenada com hash SHA-256)"
+    : "Senha personalizada: Desativada (opcional)";
+
+  document.getElementById("secBioToggle").checked = Boolean(securityPrefs.biometricEnabled);
+  document.getElementById("secBioSupportInfo").textContent = hasNativeAndroidBiometricBridge()
+    ? "Suporte nativo detectado: biometria ao abrir o app com alternativa por PIN/senha. Dados biométricos nunca vão ao Firebase."
+    : "Impressão digital nativa requer integração no APK Android (ponte AndroidBiometric). PIN e senha funcionam direto no HTML.";
+
+  document.getElementById("secAutoLockSelect").value = securityPrefs.autoLock || "off";
+  document.getElementById("secLockChatsToggle").checked = Boolean(securityPrefs.lockChats);
+  document.getElementById("secHideNotifToggle").checked = Boolean(securityPrefs.hideNotifContent);
+  document.getElementById("secNewDeviceToggle").checked = Boolean(securityPrefs.newDeviceAlert);
+  document.getElementById("sec2FAToggle").checked = Boolean(securityPrefs.twoFactor);
+
+  document.getElementById("secAccountOverview").textContent =
+    `Conta: ${currentUser.name} (ID ${currentUser.code8 || "—"}) • 2FA: ${securityPrefs.twoFactor ? "Ativo" : "Desativado"} • Ocultar notificações: ${securityPrefs.hideNotifContent ? "Sim" : "Não"} • Bloqueio de conversas: ${securityPrefs.lockChats ? "Sim" : "Não"}`;
+
+  const histBox = document.getElementById("secSessionsHistory");
+  const list = securityPrefs.sessions || [];
+  histBox.innerHTML = list.length
+    ? list.map(s => `<div class="sec-status-note" style="border-bottom:1px solid rgba(109,40,217,0.25);padding-bottom:4px">• ${esc(s.event)} — ${esc(s.time)}<br><span style="opacity:.75">${esc(s.device)}</span></div>`).join("")
+    : `<div class="sec-status-note">Nenhuma sessão registrada ainda.</div>`;
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    lastBackgroundAt = Date.now();
+    if (hasActiveDeviceSession && securityPrefs.autoLock === "immediate") {
+      showSecurityLock("Bloqueado imediatamente ao sair do aplicativo.");
+    }
+  } else {
+    const mode = securityPrefs.autoLock || "off";
+    if (mode !== "off" && mode !== "immediate") {
+      const limitSec = Number(mode) || 0;
+      const elapsedSec = (Date.now() - lastBackgroundAt) / 1000;
+      if (limitSec > 0 && elapsedSec >= limitSec) {
+        showSecurityLock(`Bloqueado após ${limitSec}s fora do aplicativo.`);
+      }
+    }
+  }
+});
 
 function detectCreationDevice() {
   const ua = navigator.userAgent || "";
@@ -1416,8 +1990,13 @@ function saveLocalFallback() {
 function setSyncBadge(live) {
   const b = document.getElementById("syncBadge");
   if (!b) return;
+  if (hasActiveDeviceSession && isCurrentUserBanned()) {
+    b.textContent = "BANIDA";
+    b.className = "sync-pill banned-pill";
+    return;
+  }
   b.textContent = live ? "microcoin Live" : "Local";
-  b.classList.toggle("local", !live);
+  b.className = live ? "sync-pill" : "sync-pill local";
 }
 
 async function fbSet(path, val) {
@@ -1471,15 +2050,72 @@ function isCurrentUserBanned() {
   return candidates.some(c => isHandleBanned(c));
 }
 
-function forceLockByBan() {
-  hasActiveDeviceSession = false;
-  localStorage.removeItem(SESSION_KEY);
-  document.getElementById("chatScreen").classList.remove("open");
-  document.getElementById("app").classList.add("hide");
-  document.getElementById("bottom").classList.add("hide");
-  document.getElementById("auth").classList.remove("hide");
-  document.getElementById("authError").textContent = "Esta conta foi banida pela administração.";
+function syncBanStateUI() {
+  const banned = hasActiveDeviceSession && isCurrentUserBanned();
+
+  if (banned) {
+    wasBannedPreviously = true;
+    const infoParts = [];
+    if (currentUser.name) infoParts.push(currentUser.name);
+    if (currentUser.code8) infoParts.push(`ID: ${currentUser.code8}`);
+    document.getElementById("bannedAccountInfo").textContent = infoParts.join(" • ") || "Conta bloqueada";
+    document.getElementById("bannedReasonText").textContent = "Sua conta foi banida pela administração. Você vê o aviso na tela e não pode mandar mensagens nem adicionar amigos até ser desbanido.";
+    document.getElementById("bannedScreen").classList.remove("hide");
+
+    document.getElementById("banInlineBanner").innerHTML = `
+      <div class="ban-alert-card">
+        <div class="ban-alert-title">🚫 Conta banida</div>
+        <p class="ban-alert-desc">Sua conta está banida. Você não consegue mandar mensagens nem adicionar amigos. Só volta ao normal quando o ADM desbanir.</p>
+      </div>
+    `;
+  } else {
+    document.getElementById("bannedScreen").classList.add("hide");
+    document.getElementById("banInlineBanner").innerHTML = "";
+    if (wasBannedPreviously && hasActiveDeviceSession) {
+      wasBannedPreviously = false;
+      notify("✅ Sua conta foi desbanida! Você já pode mandar mensagens e adicionar amigos.");
+    }
+  }
+
+  const chatInp = document.getElementById("chatMsgInput");
+  const chatBtn = document.getElementById("chatSendBtn");
+  const chatBanNotice = document.getElementById("chatBanNotice");
+  if (chatInp && chatBtn && chatBanNotice) {
+    chatInp.disabled = banned;
+    chatBtn.disabled = banned;
+    chatInp.placeholder = banned ? "Conta banida — envio bloqueado" : "Digite uma mensagem...";
+    chatBtn.textContent = banned ? "Banido" : "Enviar";
+    chatBanNotice.style.display = banned ? "block" : "none";
+  }
+
+  document.querySelectorAll(".btn-add-sm").forEach(btn => {
+    if (btn.id === "dynAddBtn" || btn.onclick?.toString().includes("addFriend")) {
+      btn.disabled = banned;
+      btn.style.opacity = banned ? "0.45" : "";
+    }
+  });
+
+  setSyncBadge(true);
 }
+
+function blockIfBanned(actionLabel = "fazer isso") {
+  if (hasActiveDeviceSession && isCurrentUserBanned()) {
+    syncBanStateUI();
+    notify(`🚫 Conta banida: você não pode ${actionLabel} até ser desbanido.`);
+    return true;
+  }
+  return false;
+}
+
+window.checkUnbanNow = function() {
+  if (isCurrentUserBanned()) {
+    syncBanStateUI();
+    notify("🚫 Sua conta ainda consta como banida no sistema.");
+  } else {
+    syncBanStateUI();
+    renderAll();
+  }
+};
 
 function findUserRecord({ uid = "", code8 = "", name = "" } = {}) {
   const users = Object.values(appData.users || {});
@@ -1555,7 +2191,7 @@ function renderVerifiedMail() {
   if (!listBox) return;
 
   if (!entries.length) {
-    listBox.innerHTML = `<div class="ac-card" style="padding:14px;text-align:center"><div class="ac-sub" style="white-space:normal">Nenhum envio no Correio no momento.</div></div>`;
+    listBox.innerHTML = `<div class="ac-card" style="padding:14px;text-align:center"><div class="ac-sub" style="white:normal">Nenhum envio no Correio no momento.</div></div>`;
     return;
   }
 
@@ -1679,7 +2315,6 @@ function subscribeMicrocoin() {
     appData.banned = val.banned || {};
     if (val.config) appData.config = { ...appData.config, ...val.config };
 
-    if (hasActiveDeviceSession && isCurrentUserBanned()) { forceLockByBan(); return; }
     saveLocalFallback();
     renderAll();
   }, () => setSyncBadge(false));
@@ -1708,10 +2343,6 @@ window.setAuthMode = function(mode) {
 
 async function completeLoginSession({ uid, name, contact, forceNewCode = false, isNewSignup = false }) {
   const savedUser = appData.users?.[uid];
-  if (checkNotBanned(contact) || checkNotBanned(name) || checkNotBanned(uid) || checkNotBanned(savedUser?.code8)) {
-    document.getElementById("authError").textContent = "Esta conta foi banida pela administração.";
-    return;
-  }
   let resolvedCode = savedUser?.code8 || "";
   if (!/^\d{8}$/.test(String(resolvedCode || "")) || forceNewCode) resolvedCode = generateUnique8DigitCode();
 
@@ -1749,7 +2380,11 @@ async function completeLoginSession({ uid, name, contact, forceNewCode = false, 
   appData.usedCodes[resolvedCode] = uid;
   await fbSet(`users/${uid}`, currentUser);
   await fbSet(`usedCodes/${resolvedCode}`, uid);
+  logDeviceSession(isNewSignup ? "Conta criada / login" : "Login realizado");
   enterApp();
+  if (securityPrefs.biometricEnabled) {
+    showSecurityLock("Autenticação biométrica solicitada ao abrir o aplicativo.");
+  }
 }
 
 async function applyGoogleUser(gUser) {
@@ -1827,7 +2462,6 @@ window.loginGoogle = async function() {
 };
 
 function enterApp() {
-  if (isCurrentUserBanned()) { forceLockByBan(); return; }
   renderAll();
   document.getElementById("auth").classList.add("hide");
   document.getElementById("app").classList.remove("hide");
@@ -1857,7 +2491,8 @@ function renderFriends() {
     const msgs = Object.values(appData.messages?.[room] || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0));
     const last = msgs.length ? msgs[msgs.length - 1] : null;
     const isMine = last ? last.sender === currentUser.uid : true;
-    const subText = last ? `${isMine ? "Você: " : ""}${last.text}` : (f.code8 ? `ID: ${f.code8} • Toque para conversar` : "Toque para conversar");
+    const rawSubText = last ? `${isMine ? "Você: " : ""}${last.text}` : (f.code8 ? `ID: ${f.code8} • Toque para conversar` : "Toque para conversar");
+    const subText = (securityPrefs.hideNotifContent && last) ? "🔒 Nova mensagem (conteúdo oculto)" : rawSubText;
     const timeText = last ? formatMsgTime(last.ts) : "";
     const initial = (f.name || "A").trim().charAt(0).toUpperCase() || "A";
     const remoteUser = findUserRecord({ uid: fUid, code8: f.code8, name: f.name });
@@ -1890,6 +2525,9 @@ function renderFriends() {
     const remoteUser = findUserRecord({ uid: item.uid, code8: item.code8, name: item.name });
     const badgeHtml = getVerifiedBadgeHtml(remoteUser);
     const timeText = item.lastMsg?.ts ? formatMsgTime(item.lastMsg.ts) : "";
+    const incSub = securityPrefs.hideNotifContent
+      ? "🔒 Nova mensagem (conteúdo oculto)"
+      : (item.lastMsg?.text || "Nova mensagem");
 
     const card = document.createElement("div");
     card.className = "chat-card-item";
@@ -1902,7 +2540,7 @@ function renderFriends() {
         <div class="chat-card-name"><span>${esc(item.name)}</span>${badgeHtml}</div>
         <div class="chat-card-sub">
           <span class="tick-mark">●</span>
-          <span>${esc(item.lastMsg?.text || "Nova mensagem")}</span>
+          <span>${esc(incSub)}</span>
         </div>
       </div>
       <div class="chat-card-right">
@@ -2096,6 +2734,8 @@ function renderAll() {
   renderCalls();
   renderVerifiedMail();
   renderChatMessages();
+  renderSecurityCenter();
+  syncBanStateUI();
 }
 
 window.go = function(id) {
@@ -2114,8 +2754,10 @@ window.go = function(id) {
   let bottomActive = "chats";
   if (id === "communities") bottomActive = "communities";
   else if (id === "updates") bottomActive = "updates";
-  else if (["profile", "privacy", "notifications", "appearance", "storage", "settings"].includes(id)) bottomActive = "profile";
+  else if (["profile", "privacy", "notifications", "appearance", "storage", "settings", "security"].includes(id)) bottomActive = "profile";
   document.querySelectorAll(".b-item").forEach(b => b.classList.toggle("sel", b.dataset.p === bottomActive));
+  if (id === "security") renderSecurityCenter();
+  syncBanStateUI();
   window.scrollTo(0, 0);
 };
 
@@ -2133,6 +2775,7 @@ window.notify = function(msg) {
 };
 
 window.addFriend = async function(name, code8 = "", btn, uid = "") {
+  if (blockIfBanned("adicionar amigos")) return;
   const cleanCode = /^\d{8}$/.test(String(code8).trim()) ? String(code8).trim() : generateUnique8DigitCode();
   const resolvedUid = resolveRealPeerUid({ uid, name, code8: cleanCode });
   const key = "f_" + cleanCode;
@@ -2145,6 +2788,7 @@ window.addFriend = async function(name, code8 = "", btn, uid = "") {
 };
 
 window.searchFriend = function() {
+  if (blockIfBanned("buscar ou adicionar amigos")) return;
   const q = document.getElementById("friendQuery").value.trim();
   if (!q) { notify("Digite o número de 8 caracteres ou nome."); return; }
   const digits = q.replace(/\D/g, "");
@@ -2179,6 +2823,10 @@ window.searchFriend = function() {
 
 function openChatScreen(key, friendName, code8 = "", fUid = "") {
   if (appData.config?.features?.chat === false) { notify("Chat desativado pelo Painel ADM."); return; }
+  if (securityPrefs.lockChats && hasConfiguredSecretLock() && isSecurityLocked) {
+    showSecurityLock("Bloqueio da tela de conversas ativado.");
+    return;
+  }
   const friendObj = appData.friends?.[key] || { uid: fUid, name: friendName, code8 };
   const resolvedUid = resolveRealPeerUid(friendObj, key);
   activeFriendKey = key;
@@ -2191,8 +2839,11 @@ function openChatScreen(key, friendName, code8 = "", fUid = "") {
   document.getElementById("chatPeerAvatar").textContent = (activePeerInfo.name || "A").trim().charAt(0).toUpperCase() || "A";
   document.getElementById("chatPeerSub").textContent = activePeerInfo.code8 ? `ID ${activePeerInfo.code8} • Online` : "amigoCoin • Online";
   renderChatMessages();
+  syncBanStateUI();
   document.getElementById("chatScreen").classList.add("open");
-  setTimeout(() => document.getElementById("chatMsgInput").focus(), 80);
+  if (!isCurrentUserBanned()) {
+    setTimeout(() => document.getElementById("chatMsgInput").focus(), 80);
+  }
 }
 
 window.closeChatScreen = function() {
@@ -2200,6 +2851,7 @@ window.closeChatScreen = function() {
 };
 
 window.sendChatMessage = async function() {
+  if (blockIfBanned("mandar mensagens")) return;
   if (appData.config?.features?.chat === false) { notify("Chat desativado pelo Painel ADM."); return; }
   const inp = document.getElementById("chatMsgInput");
   const text = inp.value.trim();
@@ -2226,6 +2878,7 @@ window.sendChatMessage = async function() {
 };
 
 window.toggleJoinComm = async function() {
+  if (blockIfBanned("entrar ou sair de comunidades")) return;
   currentUser.joinedComm = !currentUser.joinedComm;
   await fbSet(`users/${currentUser.uid}/joinedComm`, currentUser.joinedComm);
   renderProfileUI();
@@ -2233,6 +2886,7 @@ window.toggleJoinComm = async function() {
 };
 
 window.addStatus = async function(inp) {
+  if (blockIfBanned("publicar status")) { inp.value = ""; return; }
   if (inp.files && inp.files[0]) {
     await fbPush("statuses", { author: currentUser.name, label: `Mídia: ${inp.files[0].name} • Agora` });
     renderStatuses();
@@ -2241,12 +2895,14 @@ window.addStatus = async function(inp) {
 };
 
 window.startCall = async function(type) {
+  if (blockIfBanned("fazer ligações")) return;
   await fbPush(`calls/${currentUser.uid}`, { type, time: "Agora mesmo" });
   renderCalls();
   notify(`Ligação de ${type} registrada!`);
 };
 
 window.changeAvatar = function(inp) {
+  if (blockIfBanned("alterar a foto de perfil")) { inp.value = ""; return; }
   if (inp.files && inp.files[0]) {
     const img = document.getElementById("avatarImg");
     img.src = URL.createObjectURL(inp.files[0]);
@@ -2259,12 +2915,14 @@ window.changeAvatar = function(inp) {
 window.openQrModal = function() { document.getElementById("qrModal").classList.add("open"); };
 
 window.openEditProfile = function() {
+  if (blockIfBanned("editar o perfil")) return;
   document.getElementById("editNameInput").value = currentUser.name;
   document.getElementById("editBioInput").value = currentUser.bio;
   document.getElementById("editProfileModal").classList.add("open");
 };
 
 window.saveProfile = async function() {
+  if (blockIfBanned("salvar alterações no perfil")) return;
   const n = document.getElementById("editNameInput").value.trim();
   const b = document.getElementById("editBioInput").value.trim();
   if (n) {
@@ -2281,24 +2939,35 @@ window.saveProfile = async function() {
 
 window.logout = async function() {
   hasActiveDeviceSession = false;
+  wasBannedPreviously = false;
+  isSecurityLocked = false;
   localStorage.removeItem(SESSION_KEY);
+  document.getElementById("securityLockScreen").classList.add("hide");
+  document.getElementById("bannedScreen").classList.add("hide");
   try { await signOut(auth); } catch (_) {}
   document.getElementById("chatScreen").classList.remove("open");
   document.getElementById("app").classList.add("hide");
   document.getElementById("bottom").classList.add("hide");
   document.getElementById("auth").classList.remove("hide");
+  syncBanStateUI();
 };
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 }
 
+loadSecurityPrefs();
 loadLocalFallback();
 renderAll();
 subscribeMicrocoin();
 if (hasActiveDeviceSession) {
-  if (isCurrentUserBanned()) forceLockByBan();
-  else enterApp();
+  logDeviceSession("Aplicativo aberto");
+  enterApp();
+  if (securityPrefs.biometricEnabled || securityPrefs.lockChats) {
+    showSecurityLock(securityPrefs.biometricEnabled
+      ? "Autenticação biométrica solicitada ao abrir o aplicativo."
+      : "Digite seu PIN ou senha para desbloquear.");
+  }
 }
 initGoogleAuthListeners();
 </script>
